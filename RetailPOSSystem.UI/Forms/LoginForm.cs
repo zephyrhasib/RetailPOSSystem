@@ -16,5 +16,10 @@ namespace RetailPOSSystem.UI.Forms
         {
             InitializeComponent();
         }
+
+        private void LoginForm_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
