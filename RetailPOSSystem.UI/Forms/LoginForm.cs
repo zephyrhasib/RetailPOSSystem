@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace RetailPOSSystem.UI.Forms
 {
-    public partial class LoginForm : Form
+    public partial class LoginForm : MetroFramework.Forms.MetroForm
     {
         public LoginForm()
         {
