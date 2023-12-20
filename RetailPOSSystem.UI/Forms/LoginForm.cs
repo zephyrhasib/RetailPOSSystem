@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -23,6 +24,20 @@ namespace RetailPOSSystem.UI.Forms
             userController = new UserController();
             storeInfoRepository = new StoreInfoRepository();
             LoadStoreInfo();
+            LoadImageIntoPictureBox();
+        }
+
+        private void LoadImageIntoPictureBox()
+        {
+            try
+            {
+                string imagePath = Path.Combine(Application.StartupPath, "Resources", "QuickMartLogo.png");
+                pictureBox1.Image = Image.FromFile(imagePath);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error loading image: " + ex.Message);
+            }
         }
         private void LoadStoreInfo()
         {
