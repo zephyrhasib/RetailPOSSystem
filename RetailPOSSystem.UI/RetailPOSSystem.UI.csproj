@@ -176,6 +176,7 @@
     <Compile Include="Models\ReportModel.cs" />
     <Compile Include="Models\SaleItemModel.cs" />
     <Compile Include="Models\SaleModel.cs" />
+    <Compile Include="Models\StoreInfoModel.cs" />
     <Compile Include="Models\UserModel.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -183,6 +184,7 @@
     <Compile Include="Repositories\InventoryRepository.cs" />
     <Compile Include="Repositories\ProductRepository.cs" />
     <Compile Include="Repositories\SaleRepository.cs" />
+    <Compile Include="Repositories\StoreInfoRepository.cs" />
     <Compile Include="Repositories\UserRepository.cs" />
     <Compile Include="Services\AuthenticationService.cs" />
     <Compile Include="Services\EmployeeService.cs" />

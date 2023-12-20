@@ -29,9 +29,8 @@
         private void InitializeComponent()
         {
             this.guna2CustomGradientPanel2 = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
-            this.label4 = new System.Windows.Forms.Label();
+            this.lblStoreName = new System.Windows.Forms.Label();
             this.guna2GradientPanel4 = new Guna.UI2.WinForms.Guna2GradientPanel();
-            this.label3 = new System.Windows.Forms.Label();
             this.btnLogin = new Guna.UI2.WinForms.Guna2GradientButton();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
@@ -48,31 +47,30 @@
             // 
             this.guna2CustomGradientPanel2.BackColor = System.Drawing.Color.Transparent;
             this.guna2CustomGradientPanel2.BorderRadius = 15;
-            this.guna2CustomGradientPanel2.Controls.Add(this.label4);
             this.guna2CustomGradientPanel2.Controls.Add(this.guna2GradientPanel4);
             this.guna2CustomGradientPanel2.Location = new System.Drawing.Point(208, 110);
             this.guna2CustomGradientPanel2.Name = "guna2CustomGradientPanel2";
             this.guna2CustomGradientPanel2.Size = new System.Drawing.Size(1026, 613);
             this.guna2CustomGradientPanel2.TabIndex = 1;
             // 
-            // label4
+            // lblStoreName
             // 
-            this.label4.AutoSize = true;
-            this.label4.BackColor = System.Drawing.Color.Transparent;
-            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.ForeColor = System.Drawing.SystemColors.InfoText;
-            this.label4.Location = new System.Drawing.Point(42, 86);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(197, 42);
-            this.label4.TabIndex = 23;
-            this.label4.Text = "QuickMart";
+            this.lblStoreName.AutoSize = true;
+            this.lblStoreName.BackColor = System.Drawing.Color.Transparent;
+            this.lblStoreName.Font = new System.Drawing.Font("Microsoft Sans Serif", 27.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblStoreName.ForeColor = System.Drawing.SystemColors.InfoText;
+            this.lblStoreName.Location = new System.Drawing.Point(122, 80);
+            this.lblStoreName.MinimumSize = new System.Drawing.Size(50, 42);
+            this.lblStoreName.Name = "lblStoreName";
+            this.lblStoreName.Size = new System.Drawing.Size(50, 42);
+            this.lblStoreName.TabIndex = 23;
             // 
             // guna2GradientPanel4
             // 
             this.guna2GradientPanel4.BackColor = System.Drawing.Color.Transparent;
             this.guna2GradientPanel4.BorderRadius = 15;
-            this.guna2GradientPanel4.Controls.Add(this.label3);
             this.guna2GradientPanel4.Controls.Add(this.btnLogin);
+            this.guna2GradientPanel4.Controls.Add(this.lblStoreName);
             this.guna2GradientPanel4.Controls.Add(this.label2);
             this.guna2GradientPanel4.Controls.Add(this.label1);
             this.guna2GradientPanel4.Controls.Add(this.txtUsername);
@@ -85,18 +83,6 @@
             this.guna2GradientPanel4.Name = "guna2GradientPanel4";
             this.guna2GradientPanel4.Size = new System.Drawing.Size(465, 613);
             this.guna2GradientPanel4.TabIndex = 13;
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.BackColor = System.Drawing.Color.Transparent;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 24F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
-            this.label3.Location = new System.Drawing.Point(172, 52);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(105, 37);
-            this.label3.TabIndex = 20;
-            this.label3.Text = "Log in";
             // 
             // btnLogin
             // 
@@ -221,7 +207,6 @@
             this.Text = "Login";
             this.Load += new System.EventHandler(this.LoginForm_Load);
             this.guna2CustomGradientPanel2.ResumeLayout(false);
-            this.guna2CustomGradientPanel2.PerformLayout();
             this.guna2GradientPanel4.ResumeLayout(false);
             this.guna2GradientPanel4.PerformLayout();
             this.guna2GradientPanel1.ResumeLayout(false);
@@ -231,9 +216,8 @@
 
         #endregion
         private Guna.UI2.WinForms.Guna2CustomGradientPanel guna2CustomGradientPanel2;
-        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label lblStoreName;
         private Guna.UI2.WinForms.Guna2GradientPanel guna2GradientPanel4;
-        private System.Windows.Forms.Label label3;
         private Guna.UI2.WinForms.Guna2GradientButton btnLogin;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;

@@ -1,5 +1,6 @@
 ﻿using RetailPOSSystem.UI.Controllers;
 using RetailPOSSystem.UI.Helpers;
+using RetailPOSSystem.UI.Repositories;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -15,10 +16,21 @@ namespace RetailPOSSystem.UI.Forms
     public partial class LoginForm : Form
     {
         private UserController userController;
+        private StoreInfoRepository storeInfoRepository;
         public LoginForm()
         {
             InitializeComponent();
             userController = new UserController();
+            storeInfoRepository = new StoreInfoRepository();
+            LoadStoreInfo();
+        }
+        private void LoadStoreInfo()
+        {
+            var storeInfo = storeInfoRepository.GetStoreInfo();
+            if (storeInfo != null)
+            {
+                lblStoreName.Text = storeInfo.StoreName; // Assuming you have a Label named lblStoreName
+            }
         }
 
         private void LoginForm_Load(object sender, EventArgs e)
