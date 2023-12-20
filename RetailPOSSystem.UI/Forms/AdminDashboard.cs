@@ -10,11 +10,16 @@ using System.Windows.Forms;
 
 namespace RetailPOSSystem.UI.Forms
 {
-    public partial class AdminDashboard : Form
+    public partial class AdminDashboard : MetroFramework.Forms.MetroForm
     {
         public AdminDashboard()
         {
             InitializeComponent();
+        }
+
+        private void AdminDashboard_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

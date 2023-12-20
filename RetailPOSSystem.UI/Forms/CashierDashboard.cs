@@ -10,11 +10,16 @@ using System.Windows.Forms;
 
 namespace RetailPOSSystem.UI.Forms
 {
-    public partial class CashierDashboard : Form
+    public partial class CashierDashboard :MetroFramework.Forms.MetroForm
     {
         public CashierDashboard()
         {
             InitializeComponent();
+        }
+
+        private void CashierDashboard_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

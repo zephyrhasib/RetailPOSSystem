@@ -1,4 +1,6 @@
-﻿using System;
+﻿using RetailPOSSystem.UI.Controllers;
+using RetailPOSSystem.UI.Helpers;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,16 +12,81 @@ using System.Windows.Forms;
 
 namespace RetailPOSSystem.UI.Forms
 {
-    public partial class LoginForm : MetroFramework.Forms.MetroForm
+    public partial class LoginForm : Form
     {
+        private UserController userController;
         public LoginForm()
         {
             InitializeComponent();
+            userController = new UserController();
         }
 
         private void LoginForm_Load(object sender, EventArgs e)
         {
 
+        }
+        private void btnLogin_Click(object sender, EventArgs e)
+        {
+            string username = txtUsername.Text;
+            string password = txtPassword.Text;
+
+            if (!ValidationHelper.IsValidUsername(username))
+            {
+                MessageBox.Show("Please enter a valid username.");
+                return;
+            }
+
+            if (!ValidationHelper.IsValidPassword(password))
+            {
+                MessageBox.Show("Please enter a valid password.");
+                return;
+            }
+
+            var user = userController.Login(username, password);
+            if (user != null)
+            {
+                // Login successful, redirect based on role
+                switch (user.Role.ToLower())
+                {
+                    case "admin":
+                        AdminDashboard adminDashboard = new AdminDashboard();
+                        adminDashboard.Show();
+                        this.Hide();
+                        break;
+                    case "manager":
+                        ManagerDashboard managerDashboard = new ManagerDashboard();
+                        managerDashboard.Show();
+                        this.Hide();
+                        break;
+                    case "cashier":
+                        CashierDashboard cashierDashboard = new CashierDashboard();
+                        cashierDashboard.Show();
+                        this.Hide();
+                        break;
+                    default:
+                        MessageBox.Show("Invalid user role.");
+                        break;
+                }
+            }
+            else
+            {
+                // Login failed
+                MessageBox.Show("Invalid username or password.");
+            }
+        }
+        private void lblForgetPassword_MouseHover(object sender, EventArgs e)
+        {
+            this.lblForgetPassword.ForeColor = Color.FromArgb(55, 148, 247);
+        }
+
+        private void lblForgetPassword_MouseLeave(object sender, EventArgs e)
+        {
+            this.lblForgetPassword.ForeColor = Color.FromArgb(196, 189, 237);
+        }
+
+        private void lblForgetPassword_Click(object sender, EventArgs e)
+        {
+            MessageBox.Show("Forgot password functionality not implemented.");
         }
     }
 }
