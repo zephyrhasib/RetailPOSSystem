@@ -170,8 +170,15 @@
     </Compile>
     <Compile Include="Helpers\DatabaseHelper.cs" />
     <Compile Include="Helpers\ValidationHelper.cs" />
+    <Compile Include="Models\BarCodeModel.cs" />
+    <Compile Include="Models\BrandModel.cs" />
+    <Compile Include="Models\CategoriesModel.cs" />
+    <Compile Include="Models\CustomerModel.cs" />
     <Compile Include="Models\EmployeeModel.cs" />
+    <Compile Include="Models\ExpenseModel.cs" />
     <Compile Include="Models\InventoryModel.cs" />
+    <Compile Include="Models\LoyaltyProgramModel.cs" />
+    <Compile Include="Models\PaymentMethodModel.cs" />
     <Compile Include="Models\ProductModel.cs" />
     <Compile Include="Models\ReportModel.cs" />
     <Compile Include="Models\SaleItemModel.cs" />
