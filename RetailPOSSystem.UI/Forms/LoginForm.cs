@@ -108,7 +108,7 @@ namespace RetailPOSSystem.UI.Forms
 
         private void lblForgetPassword_MouseLeave(object sender, EventArgs e)
         {
-            this.lblForgetPassword.ForeColor = Color.FromArgb(196, 189, 237);
+            this.lblForgetPassword.ForeColor = Color.FromArgb(0,0,0);
         }
 
         private void lblForgetPassword_Click(object sender, EventArgs e)
