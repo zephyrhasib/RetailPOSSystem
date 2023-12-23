@@ -1,4 +1,5 @@
-﻿using RetailPOSSystem.UI.Repositories;
+﻿using RetailPOSSystem.UI.Forms.Controller;
+using RetailPOSSystem.UI.Repositories;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -11,60 +12,218 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace RetailPOSSystem.UI.Forms
-{   
+{
     public partial class AdminDashboard : Form
     {
         private StoreInfoRepository storeInfoRepository;
+
+        public string UserName { get; set; }
+        public string UserRole { get; set; }
+
         public AdminDashboard()
         {
-            InitializeComponent();
             storeInfoRepository = new StoreInfoRepository();
+            InitializeComponent();
             LoadStoreInfo();
-            
+            this.FormClosed += new FormClosedEventHandler(DashboardForm_FormClosed);
+
+            var controlImageMap = new Dictionary<Control, string>
+            {
+                { btnMenuLogOut, "Exit.png" },
+                { btnMenuOverview, "dashboard.png" },
+                { btnMenuCategories, "Categories.png" },
+                { btnMenuProducts, "Product.png" },
+                { btnMenuSales, "SalesHistory.png" },
+                {btnMenuUsers, "Users.png" },
+                {adminPictureBox,"Stewi.jpg" }
+                
+                 // Add more controls and their corresponding images
+            };
+
+
+            LoadImagesIntoControls(controlImageMap);
         }
 
-        private void LoadStoreInfo()
+
+
+      
+        private void LoadImageIntoPictureBox(string imageName)
         {
-            var storeInfo = storeInfoRepository.GetStoreInfo();
-            if (storeInfo != null)
+            string imagePath = Path.Combine(Application.StartupPath, "Resources", imageName);
+
+            try
             {
-                lblStoreName.Text = storeInfo.StoreName; // Assuming you have a Label named lblStoreName
+                getMenuImage.Image = Image.FromFile(imagePath);
+            }
+            catch (FileNotFoundException)
+            {
+                MessageBox.Show($"Image file not found: {imagePath}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                // Optionally set a default image or clear the existing image
+                getMenuImage.Image = null;
+            }
+            catch (Exception ex) // To catch other possible exceptions
+            {
+                MessageBox.Show($"Error loading image: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                // Handle other exceptions as needed
             }
         }
 
+
+        private void LoadImagesIntoControls(Dictionary<Control, string> controlImageMap)
+        {
+            foreach (var pair in controlImageMap)
+            {
+                Control control = pair.Key;
+                string imageName = pair.Value;
+                string imagePath = Path.Combine(Application.StartupPath, "Resources", imageName);
+
+                try
+                {
+                    switch (control)
+                    {
+                        case Guna.UI2.WinForms.Guna2Button guna2Button:
+                            guna2Button.Image = Image.FromFile(imagePath);
+                            break;
+                        case Button winFormsButton:
+                            winFormsButton.Image = Image.FromFile(imagePath);
+                            break;
+                        case PictureBox pictureBox:
+                            pictureBox.Image = Image.FromFile(imagePath);
+                            break;
+                            // Add more cases for other control types if needed
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error loading image for control: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    // Handle the exception as needed
+                }
+            }
+        }
+
+
+        private void LoadStoreInfo()
+        {
+            var storeInfo = storeInfoRepository.GetStoreName();
+            if (storeInfo != null)
+            {
+                tilebtnStoreName.Text = storeInfo.StoreName; // Assuming you have a Label named lblStoreName
+            }
+        }
+
+        private void guna2TileButton1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void metroLabel1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void guna2TileButtonRule_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void DashboardForm_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            Application.Exit();
+        }
+
+
         private void AdminDashboard_Load(object sender, EventArgs e)
         {
+            btnMenuOverview_Click(btnMenuOverview, EventArgs.Empty);
+            btnUserName.Text = UserName;
+            lblUserRole.Text = UserRole;
+        }
+
+        
+
+        //Menu Click Events
+
+        private void btnMenuCategories_Click(object sender, EventArgs e)
+        {
+            LoadImageIntoPictureBox("Categories.png");
+            getbtnMenuName.Text = "Manage Categories";
+            gunaCusGraPanel2LayerRow2.Controls.Clear();
+
+            CategoriesController ctg1 = new CategoriesController();
+            ctg1.Dock = DockStyle.Fill;
+            gunaCusGraPanel2LayerRow2.Controls.Add(ctg1);
+        }
+
+        private void btnMenuProducts_Click(object sender, EventArgs e)
+        {
+            LoadImageIntoPictureBox("Product.png");
+            getbtnMenuName.Text = "Manage Products";
+            gunaCusGraPanel2LayerRow2.Controls.Clear();
+        }
+
+        private void btnMenuSales_Click(object sender, EventArgs e)
+        {
+            LoadImageIntoPictureBox("SalesHistory.png");
+            getbtnMenuName.Text = "Manage Sales History";
+            gunaCusGraPanel2LayerRow2.Controls.Clear();
+        }
+
+        private void btnMenuStoreInfo_Click(object sender, EventArgs e)
+        {
+            
+            getbtnMenuName.Text = "Manage Store Info";
+            gunaCusGraPanel2LayerRow2.Controls.Clear();
+        }
+
+        private void btnMenuProfile_Click(object sender, EventArgs e)
+        {
+            
+            getbtnMenuName.Text = "Manage your Profile";
+            gunaCusGraPanel2LayerRow2.Controls.Clear();
 
         }
 
-
-
-
-        //unnecessary event handlers
-
-        private void guna2ControlBox1_Click(object sender, EventArgs e)
+        private void btnMenuLogOut_Click(object sender, EventArgs e)
         {
+            // Displaying a confirmation dialog box
+            DialogResult dialogResult = MessageBox.Show("Are you sure you want to log out?", "Confirm Logout", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
+            // Checking the dialog result
+            if (dialogResult == DialogResult.Yes)
+            {
+                Application.Exit(); // Exit the application if the user clicks 'Yes'
+            }
+            // If the user clicks 'No', the application will not exit and the event handler ends
         }
 
-        private void guna2ControlBoxMin_Click(object sender, EventArgs e)
+        private void btnMenuOverview_Click(object sender, EventArgs e)
         {
-
+            getbtnMenuName.Text = "Overview";
+            LoadImageIntoPictureBox("dashboard.png");
+            gunaCusGraPanel2LayerRow2.Controls.Clear();
+            OverviewController overview = new OverviewController();
+            overview.Dock = DockStyle.Fill;
+            gunaCusGraPanel2LayerRow2.Controls.Add(overview);
         }
 
-        private void guna2CirclePictureBox1_Click(object sender, EventArgs e)
+        private void btnMenuEmployees_Click(object sender, EventArgs e)
         {
-
+            getMenuImage.Image = null;
+            getbtnMenuName.Text = "Manage Employee";
+            gunaCusGraPanel2LayerRow2.Controls.Clear();
         }
 
-        private void guna2CirclePictureBox1_Click_1(object sender, EventArgs e)
+        private void btnMenuUsers_Click(object sender, EventArgs e)
         {
-
+            LoadImageIntoPictureBox("Users.png");
+            getbtnMenuName.Text = "Manage Users";
+            gunaCusGraPanel2LayerRow2.Controls.Clear();
         }
 
-        private void guna2GradientTopPanel_Paint(object sender, PaintEventArgs e)
+        private void btnMenuExpenses_Click(object sender, EventArgs e)
         {
-
+            getbtnMenuName.Text = "Manage Expenses";
+            gunaCusGraPanel2LayerRow2.Controls.Clear();
         }
     }
 }

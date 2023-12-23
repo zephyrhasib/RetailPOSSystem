@@ -1,7 +1,10 @@
-﻿using RetailPOSSystem.UI.Models;
+﻿using RetailPOSSystem.UI.Helpers;
+using RetailPOSSystem.UI.Models;
 using RetailPOSSystem.UI.Repositories;
 using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -19,18 +22,34 @@ namespace RetailPOSSystem.UI.Services
 
         public UserModel Authenticate(string username, string password)
         {
-            // Retrieve the user from the database
-            UserModel user = userRepository.GetUserByUsername(username);
+            UserModel user = null;
+            // Assuming the first name is stored in a column named 'FirstName' in the 'Employees' table
+            string query = @"SELECT u.Username, u.Role, e.FirstName
+                         FROM Users u
+                         JOIN Employees e ON u.UserID = e.UserID
+                         WHERE u.Username = @Username AND u.Password = @Password"; // Use hashed passwords
 
-            // Check if user exists and the password is correct
-            // Note: In a real application, compare hashed passwords
-            if (user != null && user.Password == password)
+            var parameters = new SqlParameter[]
             {
-                return user;
+            new SqlParameter("@Username", username),
+            new SqlParameter("@Password", password) // Ensure secure handling of passwords
+            };
+
+            DataTable result = DatabaseHelper.ExecuteQuery(query, parameters);
+
+            if (result.Rows.Count > 0)
+            {
+                DataRow row = result.Rows[0];
+                user = new UserModel
+                {
+                    // Assuming these properties exist in your UserModel
+                    Username = row["Username"].ToString(),
+                    Role = row["Role"].ToString(),
+                    Name = row["FirstName"].ToString() // Fetching the first name
+                };
             }
 
-            // Return null if authentication fails
-            return null;
+            return user;
         }
 
         // You can add additional methods related to authentication here,

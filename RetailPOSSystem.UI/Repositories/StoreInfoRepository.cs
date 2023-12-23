@@ -11,7 +11,7 @@ namespace RetailPOSSystem.UI.Repositories
 {
     internal class StoreInfoRepository
     {
-        public StoreInfoModel GetStoreInfo()
+        public StoreInfoModel GetStoreName()
         {
             StoreInfoModel storeInfo = null;
             string query = "SELECT TOP 1 StoreID, StoreName, StoreAddress, ContactNumber, Email, AdditionalInfo FROM StoreInfo";
@@ -34,5 +34,7 @@ namespace RetailPOSSystem.UI.Repositories
 
             return storeInfo;
         }
+
+
     }
 }

@@ -41,7 +41,7 @@ namespace RetailPOSSystem.UI.Forms
         }
         private void LoadStoreInfo()
         {
-            var storeInfo = storeInfoRepository.GetStoreInfo();
+            var storeInfo = storeInfoRepository.GetStoreName();
             if (storeInfo != null)
             {
                 lblStoreName.Text = storeInfo.StoreName; // Assuming you have a Label named lblStoreName
@@ -50,6 +50,11 @@ namespace RetailPOSSystem.UI.Forms
 
         private void LoginForm_Load(object sender, EventArgs e)
         {
+            chkRememberMe.Checked = Properties.Settings.Default.RememberMe;
+            if (chkRememberMe.Checked)
+            {
+                txtUsername.Text = Properties.Settings.Default.Username;
+            }
 
         }
         private void btnLogin_Click(object sender, EventArgs e)
@@ -72,11 +77,18 @@ namespace RetailPOSSystem.UI.Forms
             var user = userController.Login(username, password);
             if (user != null)
             {
+
+                // Login successful, save settings if Remember Me is checked
+                Properties.Settings.Default.RememberMe = chkRememberMe.Checked;
+                Properties.Settings.Default.Username = chkRememberMe.Checked ? username : "";
+                Properties.Settings.Default.Save();
                 // Login successful, redirect based on role
                 switch (user.Role.ToLower())
                 {
                     case "admin":
                         AdminDashboard adminDashboard = new AdminDashboard();
+                        adminDashboard.UserName = user.Name;
+                        adminDashboard.UserRole = user.Role;
                         adminDashboard.Show();
                         this.Hide();
                         break;
@@ -114,6 +126,11 @@ namespace RetailPOSSystem.UI.Forms
         private void lblForgetPassword_Click(object sender, EventArgs e)
         {
             MessageBox.Show("Forgot password functionality not implemented.");
+        }
+
+        private void guna2GradientPanel1_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }
