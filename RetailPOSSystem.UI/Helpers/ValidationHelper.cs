@@ -23,5 +23,23 @@ namespace RetailPOSSystem.UI.Helpers
             // For example, check if it's not null or empty and meets your criteria for a valid password
             return !string.IsNullOrWhiteSpace(password);
         }
+
+        // Checks if a string is not null or empty
+        public static bool IsValidString(string input)
+        {
+            return !string.IsNullOrWhiteSpace(input);
+        }
+
+        // Checks if a string can be converted to an integer
+        public static bool IsValidInt(string input)
+        {
+            return int.TryParse(input, out _);
+        }
+
+        // Checks if a string can be converted to a decimal
+        public static bool IsValidDecimal(string input)
+        {
+            return decimal.TryParse(input, out _);
+        }
     }
 }

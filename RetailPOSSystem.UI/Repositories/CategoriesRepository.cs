@@ -1,0 +1,65 @@
+﻿using RetailPOSSystem.UI.Helpers;
+using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace RetailPOSSystem.UI.Repositories
+{
+    internal class CategoriesRepository
+    {
+        public DataTable GetAllCategories()
+        {
+            string query = "SELECT CategoryID, CategoryName, Description FROM Categories";
+            return DatabaseHelper.ExecuteQuery(query);
+        }
+
+        // Method to add a new category
+        public bool AddCategory(string categoryName)
+        {
+            string query = "INSERT INTO Categories (CategoryName) VALUES (@CategoryName)";
+            SqlParameter[] parameters = new SqlParameter[]
+            {
+            new SqlParameter("@CategoryName", categoryName)
+            };
+            return DatabaseHelper.ExecuteNonQuery(query, parameters) > 0;
+        }
+
+        // Method to update an existing category
+        public bool UpdateCategory(int categoryId, string categoryName)
+        {
+            string query = "UPDATE Categories SET CategoryName = @CategoryName WHERE CategoryID = @CategoryID";
+            SqlParameter[] parameters = new SqlParameter[]
+            {
+            new SqlParameter("@CategoryID", categoryId),
+            new SqlParameter("@CategoryName", categoryName)
+            };
+            return DatabaseHelper.ExecuteNonQuery(query, parameters) > 0;
+        }
+
+        // Method to delete a category
+        public bool DeleteCategory(int categoryId)
+        {
+            string query = "DELETE FROM Categories WHERE CategoryID = @CategoryID";
+            SqlParameter[] parameters = new SqlParameter[]
+            {
+            new SqlParameter("@CategoryID", categoryId)
+            };
+            return DatabaseHelper.ExecuteNonQuery(query, parameters) > 0;
+        }
+
+        // Method to search categories by name
+        public DataTable SearchCategoriesByName(string categoryName)
+        {
+            string query = "SELECT CategoryID, CategoryName FROM Categories WHERE CategoryName LIKE @CategoryName";
+            SqlParameter[] parameters = new SqlParameter[]
+            {
+            new SqlParameter("@CategoryName", $"%{categoryName}%")
+            };
+            return DatabaseHelper.ExecuteQuery(query, parameters);
+        }
+    }
+}
