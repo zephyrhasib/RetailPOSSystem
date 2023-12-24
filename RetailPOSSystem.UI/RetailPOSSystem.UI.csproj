@@ -116,6 +116,12 @@
     <Compile Include="Forms\AdminPanelUserController\OverviewController.Designer.cs">
       <DependentUpon>OverviewController.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\CashierPanelUserController\SampleUserController.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\CashierPanelUserController\SampleUserController.Designer.cs">
+      <DependentUpon>SampleUserController.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\LoginForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -127,6 +133,12 @@
     </Compile>
     <Compile Include="Forms\ManagerDashboard.Designer.cs">
       <DependentUpon>ManagerDashboard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ManagerPanelUserController\SampleUserController.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\ManagerPanelUserController\SampleUserController.Designer.cs">
+      <DependentUpon>SampleUserController.cs</DependentUpon>
     </Compile>
     <Compile Include="Helpers\DatabaseHelper.cs" />
     <Compile Include="Helpers\ValidationHelper.cs" />
@@ -227,10 +239,7 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Forms\CashierPanelUserController\" />
-    <Folder Include="Forms\ManagerPanelUserController\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
       <Visible>False</Visible>
