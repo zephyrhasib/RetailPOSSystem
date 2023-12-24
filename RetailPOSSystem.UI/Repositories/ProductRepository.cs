@@ -1,5 +1,9 @@
-﻿using System;
+﻿using RetailPOSSystem.UI.Helpers;
+using RetailPOSSystem.UI.Models;
+using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,5 +12,96 @@ namespace RetailPOSSystem.UI.Repositories
 {
     internal class ProductRepository
     {
+        // Convert DataRow to ProductModel
+    private ProductModel ConvertDataRowToProductModel(DataRow row)
+        {
+            return new ProductModel
+            {
+                ProductID = Convert.ToInt32(row["ProductID"]),
+                CategoryID = Convert.ToInt32(row["CategoryID"]),
+                BrandID = Convert.ToInt32(row["BrandID"]),
+                ProductName = row["ProductName"].ToString(),
+                ProductDescription = row["ProductDescription"].ToString(),
+                Price = Convert.ToDecimal(row["Price"]),
+                StockQuantity = Convert.ToInt32(row["StockQuantity"])
+            };
+        }
+
+        // Create SQL parameters from ProductModel
+        private SqlParameter[] GetProductSqlParameters(ProductModel product)
+        {
+            return new SqlParameter[]
+            {
+            new SqlParameter("@CategoryID", product.CategoryID),
+            new SqlParameter("@BrandID", product.BrandID),
+            new SqlParameter("@ProductName", product.ProductName ?? (object)DBNull.Value),
+            new SqlParameter("@ProductDescription", product.ProductDescription ?? (object)DBNull.Value),
+            new SqlParameter("@Price", product.Price),
+            new SqlParameter("@StockQuantity", product.StockQuantity)
+            };
+        }
+
+        // Add (Create) a Product
+        public int AddProduct(ProductModel product)
+        {
+            string query = "INSERT INTO Products (CategoryID, BrandID, ProductName, ProductDescription, Price, StockQuantity) VALUES (@CategoryID, @BrandID, @ProductName, @ProductDescription, @Price, @StockQuantity)";
+            SqlParameter[] parameters = GetProductSqlParameters(product);
+            return DatabaseHelper.ExecuteNonQuery(query, parameters);
+        }
+
+        // Get (Read) a Product by ID
+        public ProductModel GetProduct(int id)
+        {
+            string query = "SELECT * FROM Products WHERE ProductID = @ProductID";
+            SqlParameter[] parameters = new SqlParameter[]
+            {
+            new SqlParameter("@ProductID", id)
+            };
+            DataTable table = DatabaseHelper.ExecuteQuery(query, parameters);
+
+            if (table.Rows.Count == 1)
+            {
+                return ConvertDataRowToProductModel(table.Rows[0]);
+            }
+            return null;
+        }
+
+        // Update a Product
+        public int UpdateProduct(ProductModel product)
+        {
+            string query = "UPDATE Products SET CategoryID = @CategoryID, BrandID = @BrandID, ProductName = @ProductName, ProductDescription = @ProductDescription, Price = @Price, StockQuantity = @StockQuantity WHERE ProductID = @ProductID";
+            SqlParameter[] parameters = GetProductSqlParameters(product).Concat(new SqlParameter[] { new SqlParameter("@ProductID", product.ProductID) }).ToArray();
+            return DatabaseHelper.ExecuteNonQuery(query, parameters);
+        }
+
+        // Delete a Product
+        public int DeleteProduct(int id)
+        {
+            string query = "DELETE FROM Products WHERE ProductID = @ProductID";
+            SqlParameter[] parameters = new SqlParameter[]
+            {
+            new SqlParameter("@ProductID", id)
+            };
+            return DatabaseHelper.ExecuteNonQuery(query, parameters);
+        }
+
+        // Search (Get All) Products by ProductName
+        public List<ProductModel> SearchProductsByProductName(string productName)
+        {
+            string query = "SELECT * FROM Products WHERE ProductName LIKE @ProductName";
+            SqlParameter[] parameters = new SqlParameter[]
+            {
+            new SqlParameter("@ProductName", $"%{productName}%")
+            };
+            DataTable table = DatabaseHelper.ExecuteQuery(query, parameters);
+
+            var products = new List<ProductModel>();
+            foreach (DataRow row in table.Rows)
+            {
+                products.Add(ConvertDataRowToProductModel(row));
+            }
+
+            return products;
+        }
     }
 }

@@ -16,9 +16,13 @@ namespace RetailPOSSystem.UI.Forms
     public partial class AdminDashboard : Form
     {
         private StoreInfoRepository storeInfoRepository;
+        private CategoriesController categoriesController;
+        private EditCategoriesController editCategoriesController;
 
         public string UserName { get; set; }
         public string UserRole { get; set; }
+
+        
 
         public AdminDashboard()
         {
@@ -26,6 +30,11 @@ namespace RetailPOSSystem.UI.Forms
             InitializeComponent();
             LoadStoreInfo();
             this.FormClosed += new FormClosedEventHandler(DashboardForm_FormClosed);
+
+            categoriesController = new CategoriesController();
+            categoriesController.EditCategory += CategoriesController_EditCategory;
+            categoriesController.Dock = DockStyle.Fill;
+            this.Controls.Add(categoriesController);
 
             var controlImageMap = new Dictionary<Control, string>
             {
@@ -139,7 +148,30 @@ namespace RetailPOSSystem.UI.Forms
             lblUserRole.Text = UserRole;
         }
 
-        
+        //
+
+
+
+        private void CategoriesController_EditCategory(object sender, int categoryId)
+        {
+            // Assuming EditCategoriesController takes a categoryId as a parameter
+            editCategoriesController = new EditCategoriesController(categoryId);
+            editCategoriesController.SaveCompleted += EditCategoriesController_SaveCompleted;
+            editCategoriesController.Dock = DockStyle.Fill;
+            this.Controls.Add(editCategoriesController);
+            categoriesController.Hide();
+        }
+
+        private void EditCategoriesController_SaveCompleted(object sender, EventArgs e)
+        {
+            this.Controls.Remove(editCategoriesController);
+            editCategoriesController.Dispose();
+            editCategoriesController = null;
+            categoriesController.Show();
+            categoriesController.RefreshData(); // Make sure to implement RefreshData method in categoriesController
+        }
+
+
 
         //Menu Click Events
 
@@ -175,13 +207,7 @@ namespace RetailPOSSystem.UI.Forms
             gunaCusGraPanel2LayerRow2.Controls.Clear();
         }
 
-        private void btnMenuProfile_Click(object sender, EventArgs e)
-        {
-            
-            getbtnMenuName.Text = "Manage your Profile";
-            gunaCusGraPanel2LayerRow2.Controls.Clear();
-
-        }
+       
 
         private void btnMenuLogOut_Click(object sender, EventArgs e)
         {
@@ -223,6 +249,12 @@ namespace RetailPOSSystem.UI.Forms
         private void btnMenuExpenses_Click(object sender, EventArgs e)
         {
             getbtnMenuName.Text = "Manage Expenses";
+            gunaCusGraPanel2LayerRow2.Controls.Clear();
+        }
+
+        private void btnMenuSetting_Click(object sender, EventArgs e)
+        {
+            getbtnMenuName.Text = "Edit settings";
             gunaCusGraPanel2LayerRow2.Controls.Clear();
         }
     }

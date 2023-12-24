@@ -35,9 +35,9 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1459, 872);
-            this.MaximumSize = new System.Drawing.Size(1459, 872);
             this.MinimumSize = new System.Drawing.Size(1459, 872);
             this.Name = "CashierDashboard";
+            this.Padding = new System.Windows.Forms.Padding(0, 60, 0, 0);
             this.Text = "CashierDashboard";
             this.Load += new System.EventHandler(this.CashierDashboard_Load);
             this.ResumeLayout(false);

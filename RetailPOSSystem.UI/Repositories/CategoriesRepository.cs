@@ -29,13 +29,14 @@ namespace RetailPOSSystem.UI.Repositories
         }
 
         // Method to update an existing category
-        public bool UpdateCategory(int categoryId, string categoryName)
+        public bool UpdateCategory(int categoryId, string categoryName, string description)
         {
-            string query = "UPDATE Categories SET CategoryName = @CategoryName WHERE CategoryID = @CategoryID";
+            string query = "UPDATE Categories SET CategoryName = @CategoryName, Description = @Description WHERE CategoryID = @CategoryID";
             SqlParameter[] parameters = new SqlParameter[]
             {
-            new SqlParameter("@CategoryID", categoryId),
-            new SqlParameter("@CategoryName", categoryName)
+             new SqlParameter("@CategoryID", categoryId),
+             new SqlParameter("@CategoryName", categoryName),
+             new SqlParameter("@Description", description)
             };
             return DatabaseHelper.ExecuteNonQuery(query, parameters) > 0;
         }
@@ -54,10 +55,11 @@ namespace RetailPOSSystem.UI.Repositories
         // Method to search categories by name
         public DataTable SearchCategoriesByName(string categoryName)
         {
-            string query = "SELECT CategoryID, CategoryName FROM Categories WHERE CategoryName LIKE @CategoryName";
+            string query = "SELECT CategoryID, CategoryName, Description FROM Categories WHERE CategoryName LIKE @CategoryName";
             SqlParameter[] parameters = new SqlParameter[]
             {
             new SqlParameter("@CategoryName", $"%{categoryName}%")
+
             };
             return DatabaseHelper.ExecuteQuery(query, parameters);
         }
