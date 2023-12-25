@@ -1,5 +1,6 @@
 ﻿using RetailPOSSystem.UI.Forms.Controller;
 using RetailPOSSystem.UI.Repositories;
+using RetailPOSSystem.UI.Forms.AdminPanelUserController;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -191,6 +192,10 @@ namespace RetailPOSSystem.UI.Forms
             LoadImageIntoPictureBox("Product.png");
             getbtnMenuName.Text = "Manage Products";
             gunaCusGraPanel2LayerRow2.Controls.Clear();
+
+            ProductController prd1 = new ProductController();
+            prd1.Dock = DockStyle.Fill;
+            gunaCusGraPanel2LayerRow2.Controls.Add(prd1);
         }
 
         private void btnMenuSales_Click(object sender, EventArgs e)

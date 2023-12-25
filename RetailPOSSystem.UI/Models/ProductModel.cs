@@ -9,8 +9,7 @@ namespace RetailPOSSystem.UI.Models
     internal class ProductModel
     {
         public int ProductID { get; set; }
-        public int CategoryID { get; set; }
-        public int BrandID { get; set; }
+        
         public string ProductName { get; set; }
         public string ProductDescription { get; set; }
         public decimal Price { get; set; }

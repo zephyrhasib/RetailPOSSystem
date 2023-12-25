@@ -98,6 +98,24 @@
     <Compile Include="Forms\AdminPanelUserController\AddCategoryForm.Designer.cs">
       <DependentUpon>AddCategoryForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\AdminPanelUserController\AddProductForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\AddProductForm.Designer.cs">
+      <DependentUpon>AddProductForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\EditProductForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\EditProductForm.Designer.cs">
+      <DependentUpon>EditProductForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\ProductController.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\ProductController.Designer.cs">
+      <DependentUpon>ProductController.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\CashierDashboard.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -182,6 +200,16 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>RetailPOSDBDataSet.xsd</DependentUpon>
     </Compile>
+    <Compile Include="RetailPOSDBDataSet1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RetailPOSDBDataSet1.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="RetailPOSDBDataSet2.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RetailPOSDBDataSet2.xsd</DependentUpon>
+    </Compile>
     <Compile Include="Services\AuthenticationService.cs" />
     <Compile Include="Services\EmployeeService.cs" />
     <Compile Include="Services\InventoryService.cs" />
@@ -194,6 +222,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\AdminPanelUserController\AddCategoryForm.resx">
       <DependentUpon>AddCategoryForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminPanelUserController\AddProductForm.resx">
+      <DependentUpon>AddProductForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminPanelUserController\EditProductForm.resx">
+      <DependentUpon>EditProductForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminPanelUserController\ProductController.resx">
+      <DependentUpon>ProductController.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\CashierDashboard.resx">
       <DependentUpon>CashierDashboard.cs</DependentUpon>
@@ -243,6 +280,28 @@
     </None>
     <None Include="RetailPOSDBDataSet.xss">
       <DependentUpon>RetailPOSDBDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="RetailPOSDBDataSet1.xsc">
+      <DependentUpon>RetailPOSDBDataSet1.xsd</DependentUpon>
+    </None>
+    <None Include="RetailPOSDBDataSet1.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>RetailPOSDBDataSet1.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="RetailPOSDBDataSet1.xss">
+      <DependentUpon>RetailPOSDBDataSet1.xsd</DependentUpon>
+    </None>
+    <None Include="RetailPOSDBDataSet2.xsc">
+      <DependentUpon>RetailPOSDBDataSet2.xsd</DependentUpon>
+    </None>
+    <None Include="RetailPOSDBDataSet2.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>RetailPOSDBDataSet2.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="RetailPOSDBDataSet2.xss">
+      <DependentUpon>RetailPOSDBDataSet2.xsd</DependentUpon>
     </None>
   </ItemGroup>
   <ItemGroup>
