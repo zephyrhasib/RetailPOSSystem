@@ -24,11 +24,17 @@ namespace RetailPOSSystem.UI.Forms.Controller
             txtCategoryName.Text = dgv1categoryName;
             txtDescription.Text = dgv1Description;
         }
+        
         public EditCategoriesController(int dgv1CategoryId)
         {
            InitializeComponent();
             _categoryId = dgv1CategoryId;
           
+        }
+        public EditCategoriesController()
+        {
+            InitializeComponent();
+            _categoryId = -1; // Indicate that this is a new category
         }
 
         private void EditCategoryFormController_Load(object sender, EventArgs e)

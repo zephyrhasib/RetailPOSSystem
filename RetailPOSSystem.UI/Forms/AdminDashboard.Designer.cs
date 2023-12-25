@@ -31,7 +31,6 @@
             this.tableLayout1stLayer = new System.Windows.Forms.TableLayoutPanel();
             this.tableLayout2ndLayer = new System.Windows.Forms.TableLayoutPanel();
             this.gunaCusGraPanel2LayerRow1 = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
-            this.getMenuImage = new Guna.UI2.WinForms.Guna2PictureBox();
             this.getbtnMenuName = new Guna.UI2.WinForms.Guna2TileButton();
             this.guna2TileButton1 = new Guna.UI2.WinForms.Guna2TileButton();
             this.gunaCusGraPanel2LayerRow2 = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
@@ -39,7 +38,6 @@
             this.lblUserRole = new System.Windows.Forms.Label();
             this.btnMenuLogOut = new Guna.UI2.WinForms.Guna2Button();
             this.guna2PanelControlPan = new Guna.UI2.WinForms.Guna2Panel();
-            this.btnMenuSetting = new Guna.UI2.WinForms.Guna2Button();
             this.btnMenuStoreInfo = new Guna.UI2.WinForms.Guna2Button();
             this.btnMenuSales = new Guna.UI2.WinForms.Guna2Button();
             this.btnMenuProducts = new Guna.UI2.WinForms.Guna2Button();
@@ -52,13 +50,14 @@
             this.guna2Separator2 = new Guna.UI2.WinForms.Guna2Separator();
             this.guna2Separator1 = new Guna.UI2.WinForms.Guna2Separator();
             this.btnUserName = new Guna.UI2.WinForms.Guna2TileButton();
+            this.getMenuImage = new Guna.UI2.WinForms.Guna2PictureBox();
             this.adminPictureBox = new Guna.UI2.WinForms.Guna2CirclePictureBox();
             this.tableLayout1stLayer.SuspendLayout();
             this.tableLayout2ndLayer.SuspendLayout();
             this.gunaCusGraPanel2LayerRow1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.getMenuImage)).BeginInit();
             this.gunaCusGraPanel1LayerColumn1.SuspendLayout();
             this.guna2PanelControlPan.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.getMenuImage)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.adminPictureBox)).BeginInit();
             this.SuspendLayout();
             // 
@@ -109,17 +108,6 @@
             this.gunaCusGraPanel2LayerRow1.Name = "gunaCusGraPanel2LayerRow1";
             this.gunaCusGraPanel2LayerRow1.Size = new System.Drawing.Size(1171, 49);
             this.gunaCusGraPanel2LayerRow1.TabIndex = 0;
-            // 
-            // getMenuImage
-            // 
-            this.getMenuImage.BackColor = System.Drawing.Color.Transparent;
-            this.getMenuImage.ImageRotate = 0F;
-            this.getMenuImage.Location = new System.Drawing.Point(3, 19);
-            this.getMenuImage.Name = "getMenuImage";
-            this.getMenuImage.Size = new System.Drawing.Size(20, 20);
-            this.getMenuImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.getMenuImage.TabIndex = 0;
-            this.getMenuImage.TabStop = false;
             // 
             // getbtnMenuName
             // 
@@ -220,7 +208,6 @@
             // guna2PanelControlPan
             // 
             this.guna2PanelControlPan.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)));
-            this.guna2PanelControlPan.Controls.Add(this.btnMenuSetting);
             this.guna2PanelControlPan.Controls.Add(this.btnMenuStoreInfo);
             this.guna2PanelControlPan.Controls.Add(this.btnMenuSales);
             this.guna2PanelControlPan.Controls.Add(this.btnMenuProducts);
@@ -235,26 +222,6 @@
             this.guna2PanelControlPan.Size = new System.Drawing.Size(234, 565);
             this.guna2PanelControlPan.TabIndex = 0;
             // 
-            // btnMenuSetting
-            // 
-            this.btnMenuSetting.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnMenuSetting.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnMenuSetting.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnMenuSetting.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnMenuSetting.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(89)))), ((int)(((byte)(224)))));
-            this.btnMenuSetting.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnMenuSetting.ForeColor = System.Drawing.Color.White;
-            this.btnMenuSetting.HoverState.FillColor = System.Drawing.Color.White;
-            this.btnMenuSetting.HoverState.ForeColor = System.Drawing.Color.Black;
-            this.btnMenuSetting.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
-            this.btnMenuSetting.ImageOffset = new System.Drawing.Point(35, 3);
-            this.btnMenuSetting.Location = new System.Drawing.Point(0, 508);
-            this.btnMenuSetting.Name = "btnMenuSetting";
-            this.btnMenuSetting.Size = new System.Drawing.Size(234, 48);
-            this.btnMenuSetting.TabIndex = 8;
-            this.btnMenuSetting.Text = "Setting";
-            this.btnMenuSetting.Click += new System.EventHandler(this.btnMenuSetting_Click);
-            // 
             // btnMenuStoreInfo
             // 
             this.btnMenuStoreInfo.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
@@ -266,6 +233,7 @@
             this.btnMenuStoreInfo.ForeColor = System.Drawing.Color.White;
             this.btnMenuStoreInfo.HoverState.FillColor = System.Drawing.Color.White;
             this.btnMenuStoreInfo.HoverState.ForeColor = System.Drawing.Color.Black;
+            this.btnMenuStoreInfo.Image = global::RetailPOSSystem.UI.Properties.Resources.Shop_2x;
             this.btnMenuStoreInfo.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnMenuStoreInfo.ImageOffset = new System.Drawing.Point(35, 3);
             this.btnMenuStoreInfo.Location = new System.Drawing.Point(0, 447);
@@ -346,6 +314,7 @@
             this.btnMenuExpenses.ForeColor = System.Drawing.Color.White;
             this.btnMenuExpenses.HoverState.FillColor = System.Drawing.Color.White;
             this.btnMenuExpenses.HoverState.ForeColor = System.Drawing.Color.Black;
+            this.btnMenuExpenses.Image = global::RetailPOSSystem.UI.Properties.Resources.Expenses;
             this.btnMenuExpenses.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnMenuExpenses.ImageOffset = new System.Drawing.Point(35, 3);
             this.btnMenuExpenses.Location = new System.Drawing.Point(0, 192);
@@ -386,6 +355,7 @@
             this.btnMenuEmployees.ForeColor = System.Drawing.Color.White;
             this.btnMenuEmployees.HoverState.FillColor = System.Drawing.Color.White;
             this.btnMenuEmployees.HoverState.ForeColor = System.Drawing.Color.Black;
+            this.btnMenuEmployees.Image = global::RetailPOSSystem.UI.Properties.Resources.Employee;
             this.btnMenuEmployees.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnMenuEmployees.ImageOffset = new System.Drawing.Point(35, 3);
             this.btnMenuEmployees.Location = new System.Drawing.Point(0, 70);
@@ -427,7 +397,7 @@
             this.tilebtnStoreName.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(89)))), ((int)(((byte)(224)))));
             this.tilebtnStoreName.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tilebtnStoreName.ForeColor = System.Drawing.Color.White;
-            this.tilebtnStoreName.Location = new System.Drawing.Point(65, 778);
+            this.tilebtnStoreName.Location = new System.Drawing.Point(54, 778);
             this.tilebtnStoreName.Name = "tilebtnStoreName";
             this.tilebtnStoreName.Size = new System.Drawing.Size(152, 40);
             this.tilebtnStoreName.TabIndex = 4;
@@ -466,6 +436,18 @@
             this.btnUserName.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.btnUserName.Click += new System.EventHandler(this.guna2TileButton1_Click);
             // 
+            // getMenuImage
+            // 
+            this.getMenuImage.BackColor = System.Drawing.Color.Transparent;
+            this.getMenuImage.ImageRotate = 0F;
+            this.getMenuImage.Location = new System.Drawing.Point(3, 19);
+            this.getMenuImage.Name = "getMenuImage";
+            this.getMenuImage.Size = new System.Drawing.Size(20, 20);
+            this.getMenuImage.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.getMenuImage.TabIndex = 0;
+            this.getMenuImage.TabStop = false;
+            this.getMenuImage.Click += new System.EventHandler(this.getMenuImage_Click);
+            // 
             // adminPictureBox
             // 
             this.adminPictureBox.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(89)))), ((int)(((byte)(224)))));
@@ -495,10 +477,10 @@
             this.tableLayout1stLayer.PerformLayout();
             this.tableLayout2ndLayer.ResumeLayout(false);
             this.gunaCusGraPanel2LayerRow1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.getMenuImage)).EndInit();
             this.gunaCusGraPanel1LayerColumn1.ResumeLayout(false);
             this.gunaCusGraPanel1LayerColumn1.PerformLayout();
             this.guna2PanelControlPan.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.getMenuImage)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.adminPictureBox)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -518,7 +500,6 @@
         private Guna.UI2.WinForms.Guna2TileButton tilebtnStoreName;
         private Guna.UI2.WinForms.Guna2Panel guna2PanelControlPan;
         private Guna.UI2.WinForms.Guna2Button btnMenuLogOut;
-        private Guna.UI2.WinForms.Guna2Button btnMenuSetting;
         private Guna.UI2.WinForms.Guna2Button btnMenuStoreInfo;
         private Guna.UI2.WinForms.Guna2Button btnMenuSales;
         private Guna.UI2.WinForms.Guna2Button btnMenuProducts;

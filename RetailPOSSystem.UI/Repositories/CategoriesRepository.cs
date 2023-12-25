@@ -18,12 +18,13 @@ namespace RetailPOSSystem.UI.Repositories
         }
 
         // Method to add a new category
-        public bool AddCategory(string categoryName)
+        public bool AddCategory(string categoryName, string description)
         {
-            string query = "INSERT INTO Categories (CategoryName) VALUES (@CategoryName)";
+            string query = "INSERT INTO Categories (CategoryName, Description) VALUES (@CategoryName, @Description)";
             SqlParameter[] parameters = new SqlParameter[]
             {
-            new SqlParameter("@CategoryName", categoryName)
+        new SqlParameter("@CategoryName", categoryName),
+        new SqlParameter("@Description", description)
             };
             return DatabaseHelper.ExecuteNonQuery(query, parameters) > 0;
         }

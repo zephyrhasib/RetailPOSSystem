@@ -1,4 +1,5 @@
-﻿using RetailPOSSystem.UI.Repositories;
+﻿using RetailPOSSystem.UI.Forms.AdminPanelUserController;
+using RetailPOSSystem.UI.Repositories;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -59,6 +60,10 @@ namespace RetailPOSSystem.UI.Forms.Controller
 
         private void guna2DataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
+            if (e.RowIndex == -1)
+            {
+                return; // Do nothing, it's a header click
+            }
             if (e.ColumnIndex == guna2DataGridView1.Columns["DeleteColumn"].Index)
             {
                 ConfirmAndDeleteCategory(e.RowIndex);
@@ -147,11 +152,15 @@ namespace RetailPOSSystem.UI.Forms.Controller
 
         private void btnAddCategory_Click(object sender, EventArgs e)
         {
+            AddCategoryForm addForm = new AddCategoryForm();
+            if (addForm.ShowDialog() == DialogResult.OK)
+            {
+                // If the category was added successfully, refresh the data grid view
+                RefreshDataGridView();
+            }
 
-            
-            //Assuming EditCategoriesController can handle a 'null' or '0' categoryId for adding new categories
-            EditCategoriesController addController = new EditCategoriesController(0);
-            ShowEditCategoryForm(addController);
+
+
         }
 
         private void btndeleteCategory_Click(object sender, EventArgs e)

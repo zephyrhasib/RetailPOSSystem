@@ -203,6 +203,7 @@ namespace RetailPOSSystem.UI.Forms
         private void btnMenuStoreInfo_Click(object sender, EventArgs e)
         {
             
+            LoadImageIntoPictureBox("Shop@2x.png");
             getbtnMenuName.Text = "Manage Store Info";
             gunaCusGraPanel2LayerRow2.Controls.Clear();
         }
@@ -234,7 +235,7 @@ namespace RetailPOSSystem.UI.Forms
 
         private void btnMenuEmployees_Click(object sender, EventArgs e)
         {
-            getMenuImage.Image = null;
+            LoadImageIntoPictureBox("Employee.png");
             getbtnMenuName.Text = "Manage Employee";
             gunaCusGraPanel2LayerRow2.Controls.Clear();
         }
@@ -248,6 +249,7 @@ namespace RetailPOSSystem.UI.Forms
 
         private void btnMenuExpenses_Click(object sender, EventArgs e)
         {
+            LoadImageIntoPictureBox("Expenses.png");
             getbtnMenuName.Text = "Manage Expenses";
             gunaCusGraPanel2LayerRow2.Controls.Clear();
         }
@@ -256,6 +258,11 @@ namespace RetailPOSSystem.UI.Forms
         {
             getbtnMenuName.Text = "Edit settings";
             gunaCusGraPanel2LayerRow2.Controls.Clear();
+        }
+
+        private void getMenuImage_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
