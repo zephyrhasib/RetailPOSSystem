@@ -219,5 +219,12 @@ namespace RetailPOSSystem.UI.Forms.Controller
                 lblSearchCount.Text = searchResults.Rows.Count.ToString(); // Display number of matches
             }
         }
+
+        private void btnRefresh_Click(object sender, EventArgs e)
+        {
+            LoadCategoriesData();
+            lblSearchCount.Text = "0";
+            txtSearch.Text = "";
+        }
     }
 }

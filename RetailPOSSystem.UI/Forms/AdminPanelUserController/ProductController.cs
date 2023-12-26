@@ -46,9 +46,7 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
             var products = productRepository.GetBasicProductInfo();
             dgv2AdminProductTable.DataSource = products;
 
-            /*CategoriesRepository categoriesRepository = new CategoriesRepository();
-            var categories = categoriesRepository.GetAllCategories();
-            guna2DataGridView1.DataSource = categories;*/
+            
 
         }
         private void txtSearch_TextChanged(object sender, EventArgs e)
@@ -150,6 +148,13 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
             {
                 RefreshDataGridView(); // Refresh the DataGridView to show the new product
             }
+        }
+
+        private void btnRefresh_Click(object sender, EventArgs e)
+        {
+            LoadProductsData();
+            lblSearchCount.Text = "0";
+            txtSearch.Text = "";
         }
     }
 }

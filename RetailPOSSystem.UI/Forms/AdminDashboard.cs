@@ -211,6 +211,10 @@ namespace RetailPOSSystem.UI.Forms
             LoadImageIntoPictureBox("Shop@2x.png");
             getbtnMenuName.Text = "Manage Store Info";
             gunaCusGraPanel2LayerRow2.Controls.Clear();
+
+            StoreInfoController str1 = new StoreInfoController();
+            str1.Dock = DockStyle.Fill;
+            gunaCusGraPanel2LayerRow2.Controls.Add(str1);
         }
 
        
@@ -243,6 +247,10 @@ namespace RetailPOSSystem.UI.Forms
             LoadImageIntoPictureBox("Employee.png");
             getbtnMenuName.Text = "Manage Employee";
             gunaCusGraPanel2LayerRow2.Controls.Clear();
+
+            EmployeeController emp1 = new EmployeeController();
+            emp1.Dock = DockStyle.Fill;
+            gunaCusGraPanel2LayerRow2.Controls.Add(emp1);
         }
 
         private void btnMenuUsers_Click(object sender, EventArgs e)
@@ -250,6 +258,10 @@ namespace RetailPOSSystem.UI.Forms
             LoadImageIntoPictureBox("Users.png");
             getbtnMenuName.Text = "Manage Users";
             gunaCusGraPanel2LayerRow2.Controls.Clear();
+
+            UsersController users = new UsersController();
+            users.Dock = DockStyle.Fill;
+            gunaCusGraPanel2LayerRow2.Controls.Add(users);
         }
 
         private void btnMenuExpenses_Click(object sender, EventArgs e)
@@ -257,13 +269,13 @@ namespace RetailPOSSystem.UI.Forms
             LoadImageIntoPictureBox("Expenses.png");
             getbtnMenuName.Text = "Manage Expenses";
             gunaCusGraPanel2LayerRow2.Controls.Clear();
+
+            ExpensesController exp1 = new ExpensesController();
+            exp1.Dock = DockStyle.Fill;
+            gunaCusGraPanel2LayerRow2.Controls.Add(exp1);
         }
 
-        private void btnMenuSetting_Click(object sender, EventArgs e)
-        {
-            getbtnMenuName.Text = "Edit settings";
-            gunaCusGraPanel2LayerRow2.Controls.Clear();
-        }
+    
 
         private void getMenuImage_Click(object sender, EventArgs e)
         {

@@ -24,10 +24,13 @@ namespace RetailPOSSystem.UI.Services
         {
             UserModel user = null;
             // Assuming the first name is stored in a column named 'FirstName' in the 'Employees' table
-            string query = @"SELECT u.Username, u.Role, e.FirstName
-                         FROM Users u
-                         JOIN Employees e ON u.UserID = e.UserID
-                         WHERE u.Username = @Username AND u.Password = @Password"; // Use hashed passwords
+            string query = @"
+                               SELECT u.Username, u.Role, e.FirstName
+                               FROM Users u
+                               JOIN UserEmployeeMap m ON u.UserID = m.UserID
+                               JOIN Employees e ON m.EmployeeID = e.EmployeeID
+                               WHERE u.Username = @Username AND u.Password = @Password";
+            // Use hashed passwords
 
             var parameters = new SqlParameter[]
             {

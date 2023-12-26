@@ -82,5 +82,99 @@ namespace RetailPOSSystem.UI.Repositories
 
             return DatabaseHelper.ExecuteNonQuery(query, parameters) > 0;
         }
+
+        public List<UserModel> GetAllUsers()
+        {
+            List<UserModel> users = new List<UserModel>();
+
+            // SQL query to retrieve all users
+            string query = "SELECT UserId, Username, Password, Role FROM Users";
+
+            // Execute the query
+            DataTable result = DatabaseHelper.ExecuteQuery(query);
+
+            // Iterate through the result set and create UserModel objects
+            foreach (DataRow row in result.Rows)
+            {
+                UserModel user = new UserModel
+                {
+                    UserID = Convert.ToInt32(row["UserId"]),
+                    Username = row["Username"].ToString(),
+                    Password = row["Password"].ToString(), // Note: Password should ideally not be exposed
+                    Role = row["Role"].ToString()
+                };
+                users.Add(user);
+            }
+
+            return users;
+        }
+
+        public List<UserModel> SearchUsers(string query)
+        {
+            string sqlQuery = "SELECT * FROM Users WHERE " +
+                              "CAST(UserID AS VARCHAR) LIKE @query OR " +
+                              "Username LIKE @query OR " +
+                              "Role LIKE @query";
+            SqlParameter[] parameters = new SqlParameter[]
+            {
+            new SqlParameter("@query", $"%{query}%")
+            };
+
+            DataTable table = DatabaseHelper.ExecuteQuery(sqlQuery, parameters);
+            return ConvertDataTableToUserList(table);
+        }
+
+        // Method to convert DataTable to List<UserModel>
+        private List<UserModel> ConvertDataTableToUserList(DataTable table)
+        {
+            var users = new List<UserModel>();
+
+            foreach (DataRow row in table.Rows)
+            {
+                var user = new UserModel
+                {
+                    UserID = Convert.ToInt32(row["UserId"]),
+                    Username = row["Username"].ToString(),
+                    Password = row["Password"].ToString(), // Note: Ensure security considerations for passwords
+                    Role = row["Role"].ToString()
+                };
+
+                users.Add(user);
+            }
+
+            return users;
+        }
+
+        public UserModel GetUserById(int userId)
+        {
+            UserModel user = null;
+
+            // SQL query to retrieve the user by UserID
+            string query = "SELECT UserID, Username, Password, Role FROM Users WHERE UserID = @UserId";
+
+            // Set up SQL command parameters
+            SqlParameter[] parameters = new SqlParameter[]
+            {
+            new SqlParameter("@UserId", SqlDbType.Int) { Value = userId }
+            };
+
+            // Execute the query
+            DataTable result = DatabaseHelper.ExecuteQuery(query, parameters);
+
+            // If a user is found, create a UserModel object
+            if (result.Rows.Count > 0)
+            {
+                DataRow row = result.Rows[0];
+                user = new UserModel
+                {
+                    UserID = Convert.ToInt32(row["UserID"]),
+                    Username = row["Username"].ToString(),
+                    Password = row["Password"].ToString(), // Consider security for password handling
+                    Role = row["Role"].ToString()
+                };
+            }
+
+            return user;
+        }
     }
 }

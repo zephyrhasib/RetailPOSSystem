@@ -98,11 +98,41 @@
     <Compile Include="Forms\AdminPanelUserController\AddCategoryForm.Designer.cs">
       <DependentUpon>AddCategoryForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\AdminPanelUserController\AddEmployeeForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\AddEmployeeForm.Designer.cs">
+      <DependentUpon>AddEmployeeForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\AddExpensesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\AddExpensesForm.Designer.cs">
+      <DependentUpon>AddExpensesForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\AdminPanelUserController\AddProductForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Forms\AdminPanelUserController\AddProductForm.Designer.cs">
       <DependentUpon>AddProductForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\AddUserForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\AddUserForm.Designer.cs">
+      <DependentUpon>AddUserForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\EditEmployeeForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\EditEmployeeForm.Designer.cs">
+      <DependentUpon>EditEmployeeForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\EditExpensesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\EditExpensesForm.Designer.cs">
+      <DependentUpon>EditExpensesForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\AdminPanelUserController\EditProductForm.cs">
       <SubType>Form</SubType>
@@ -110,11 +140,41 @@
     <Compile Include="Forms\AdminPanelUserController\EditProductForm.Designer.cs">
       <DependentUpon>EditProductForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\AdminPanelUserController\EditUserForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\EditUserForm.Designer.cs">
+      <DependentUpon>EditUserForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\EmployeeController.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\EmployeeController.Designer.cs">
+      <DependentUpon>EmployeeController.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\ExpensesController.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\ExpensesController.Designer.cs">
+      <DependentUpon>ExpensesController.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\AdminPanelUserController\ProductController.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="Forms\AdminPanelUserController\ProductController.Designer.cs">
       <DependentUpon>ProductController.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\StoreInfoController.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\StoreInfoController.Designer.cs">
+      <DependentUpon>StoreInfoController.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\UsersController.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\UsersController.Designer.cs">
+      <DependentUpon>UsersController.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\CashierDashboard.cs">
       <SubType>Form</SubType>
@@ -171,14 +231,18 @@
     <Compile Include="Models\CategoriesModel.cs" />
     <Compile Include="Models\CustomerModel.cs" />
     <Compile Include="Models\EmployeeModel.cs" />
+    <Compile Include="Models\ExpenseEmployeeMapModel.cs" />
     <Compile Include="Models\ExpenseModel.cs" />
     <Compile Include="Models\InventoryAdjustmentModel.cs" />
     <Compile Include="Models\PaymentMethodModel.cs" />
     <Compile Include="Models\ProductModel.cs" />
+    <Compile Include="Models\ProductsBarCodesMapModel.cs" />
+    <Compile Include="Models\ProductsCategoriesMapModel.cs" />
     <Compile Include="Models\ReportModel.cs" />
     <Compile Include="Models\SaleItemModel.cs" />
     <Compile Include="Models\SaleModel.cs" />
     <Compile Include="Models\StoreInfoModel.cs" />
+    <Compile Include="Models\UserEmployeeMapModel.cs" />
     <Compile Include="Models\UserModel.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -210,6 +274,21 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>RetailPOSDBDataSet2.xsd</DependentUpon>
     </Compile>
+    <Compile Include="RetailPOSDBDataSet3.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RetailPOSDBDataSet3.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="RetailPOSDBDataSet4.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RetailPOSDBDataSet4.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="RetailPOSDBDataSet5.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RetailPOSDBDataSet5.xsd</DependentUpon>
+    </Compile>
     <Compile Include="Services\AuthenticationService.cs" />
     <Compile Include="Services\EmployeeService.cs" />
     <Compile Include="Services\InventoryService.cs" />
@@ -223,14 +302,44 @@
     <EmbeddedResource Include="Forms\AdminPanelUserController\AddCategoryForm.resx">
       <DependentUpon>AddCategoryForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminPanelUserController\AddEmployeeForm.resx">
+      <DependentUpon>AddEmployeeForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminPanelUserController\AddExpensesForm.resx">
+      <DependentUpon>AddExpensesForm.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\AdminPanelUserController\AddProductForm.resx">
       <DependentUpon>AddProductForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminPanelUserController\AddUserForm.resx">
+      <DependentUpon>AddUserForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminPanelUserController\EditEmployeeForm.resx">
+      <DependentUpon>EditEmployeeForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminPanelUserController\EditExpensesForm.resx">
+      <DependentUpon>EditExpensesForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\AdminPanelUserController\EditProductForm.resx">
       <DependentUpon>EditProductForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminPanelUserController\EditUserForm.resx">
+      <DependentUpon>EditUserForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminPanelUserController\EmployeeController.resx">
+      <DependentUpon>EmployeeController.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminPanelUserController\ExpensesController.resx">
+      <DependentUpon>ExpensesController.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Forms\AdminPanelUserController\ProductController.resx">
       <DependentUpon>ProductController.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminPanelUserController\StoreInfoController.resx">
+      <DependentUpon>StoreInfoController.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminPanelUserController\UsersController.resx">
+      <DependentUpon>UsersController.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\CashierDashboard.resx">
       <DependentUpon>CashierDashboard.cs</DependentUpon>
@@ -302,6 +411,39 @@
     </None>
     <None Include="RetailPOSDBDataSet2.xss">
       <DependentUpon>RetailPOSDBDataSet2.xsd</DependentUpon>
+    </None>
+    <None Include="RetailPOSDBDataSet3.xsc">
+      <DependentUpon>RetailPOSDBDataSet3.xsd</DependentUpon>
+    </None>
+    <None Include="RetailPOSDBDataSet3.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>RetailPOSDBDataSet3.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="RetailPOSDBDataSet3.xss">
+      <DependentUpon>RetailPOSDBDataSet3.xsd</DependentUpon>
+    </None>
+    <None Include="RetailPOSDBDataSet4.xsc">
+      <DependentUpon>RetailPOSDBDataSet4.xsd</DependentUpon>
+    </None>
+    <None Include="RetailPOSDBDataSet4.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>RetailPOSDBDataSet4.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="RetailPOSDBDataSet4.xss">
+      <DependentUpon>RetailPOSDBDataSet4.xsd</DependentUpon>
+    </None>
+    <None Include="RetailPOSDBDataSet5.xsc">
+      <DependentUpon>RetailPOSDBDataSet5.xsd</DependentUpon>
+    </None>
+    <None Include="RetailPOSDBDataSet5.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>RetailPOSDBDataSet5.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="RetailPOSDBDataSet5.xss">
+      <DependentUpon>RetailPOSDBDataSet5.xsd</DependentUpon>
     </None>
   </ItemGroup>
   <ItemGroup>

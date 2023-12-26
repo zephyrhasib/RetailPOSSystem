@@ -28,9 +28,9 @@ namespace RetailPOSSystem.UI.Repositories
 
         public bool AddEmployee(EmployeeModel employee)
         {
-            string query = @"INSERT INTO Employees (UserID, FirstName, LastName, Email, Phone, Address, 
+            string query = @"INSERT INTO Employees ( FirstName, LastName, Email, Phone, Address, 
                          Birthdate, NID, Gender, CurrentCity, HomeTown, Division, Salary, JoinDate, EmployeeType) 
-                         VALUES (@UserID, @FirstName, @LastName, @Email, @Phone, @Address, 
+                         VALUES ( @FirstName, @LastName, @Email, @Phone, @Address, 
                          @Birthdate, @NID, @Gender, @CurrentCity, @HomeTown, @Division, @Salary, @JoinDate, @EmployeeType)";
             SqlParameter[] parameters = GetEmployeeSqlParameters(employee);
             return DatabaseHelper.ExecuteNonQuery(query, parameters) > 0;
@@ -38,7 +38,7 @@ namespace RetailPOSSystem.UI.Repositories
 
         public bool UpdateEmployee(EmployeeModel employee)
         {
-            string query = @"UPDATE Employees SET UserID = @UserID, FirstName = @FirstName, LastName = @LastName, 
+            string query = @"UPDATE Employees SET  FirstName = @FirstName, LastName = @LastName, 
                          Email = @Email, Phone = @Phone, Address = @Address, Birthdate = @Birthdate, NID = @NID, 
                          Gender = @Gender, CurrentCity = @CurrentCity, HomeTown = @HomeTown, Division = @Division, 
                          Salary = @Salary, JoinDate = @JoinDate, EmployeeType = @EmployeeType WHERE EmployeeID = @EmployeeID";
@@ -80,7 +80,7 @@ namespace RetailPOSSystem.UI.Repositories
             return new EmployeeModel
             {
                 EmployeeID = Convert.ToInt32(row["EmployeeID"]),
-                UserID = Convert.ToInt32(row["UserID"]),
+              
                 FirstName = row["FirstName"].ToString(),
                 LastName = row["LastName"].ToString(),
                 Email = row["Email"].ToString(),
@@ -103,7 +103,7 @@ namespace RetailPOSSystem.UI.Repositories
             return new SqlParameter[]
             {
             new SqlParameter("@EmployeeID", employee.EmployeeID),
-            new SqlParameter("@UserID", employee.UserID),
+            
             new SqlParameter("@FirstName", employee.FirstName),
             new SqlParameter("@LastName", employee.LastName),
             new SqlParameter("@Email", employee.Email),
@@ -119,6 +119,55 @@ namespace RetailPOSSystem.UI.Repositories
             new SqlParameter("@JoinDate", employee.JoinDate),
             new SqlParameter("@EmployeeType", employee.EmployeeType ?? (object)DBNull.Value)
             };
+        }
+
+        public List<EmployeeModel> SearchEmployees(string searchQuery)
+        {
+            List<EmployeeModel> employees = new List<EmployeeModel>();
+
+            // Assuming EmployeeType and JoinDate are part of your EmployeeModel
+            string query = @"SELECT * FROM Employees 
+                     WHERE CAST(EmployeeID AS VARCHAR) LIKE @SearchQuery 
+                     OR FirstName LIKE @SearchQuery 
+                     OR LastName LIKE @SearchQuery 
+                     OR Phone LIKE @SearchQuery 
+                     OR EmployeeType LIKE @SearchQuery
+                     OR CONVERT(VARCHAR, JoinDate, 101) LIKE @SearchQuery";
+
+            SqlParameter[] parameters = new SqlParameter[]
+            {
+        new SqlParameter("@SearchQuery", $"%{searchQuery}%")
+            };
+
+            DataTable result = DatabaseHelper.ExecuteQuery(query, parameters);
+
+            foreach (DataRow row in result.Rows)
+            {
+                employees.Add(ConvertDataRowToEmployeeModel(row));
+            }
+
+            return employees;
+        }
+
+        public EmployeeModel GetEmployeeById(int employeeId)
+        {
+            EmployeeModel employee = null;
+            string query = "SELECT * FROM Employees WHERE EmployeeID = @EmployeeID";
+
+            SqlParameter[] parameters = new SqlParameter[]
+            {
+        new SqlParameter("@EmployeeID", employeeId)
+            };
+
+            DataTable result = DatabaseHelper.ExecuteQuery(query, parameters);
+
+            if (result.Rows.Count > 0)
+            {
+                DataRow row = result.Rows[0];
+                employee = ConvertDataRowToEmployeeModel(row);
+            }
+
+            return employee;
         }
 
     }

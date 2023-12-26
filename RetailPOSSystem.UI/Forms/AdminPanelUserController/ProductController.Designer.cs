@@ -29,10 +29,10 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
             this.dgv2AdminProductTable = new Guna.UI2.WinForms.Guna2DataGridView();
@@ -48,11 +48,12 @@
             this.guna2Panel2 = new Guna.UI2.WinForms.Guna2Panel();
             this.lblSearchCount = new System.Windows.Forms.Label();
             this.txtSearch = new Guna.UI2.WinForms.Guna2TextBox();
-            this.btndeleteCategory = new Guna.UI2.WinForms.Guna2Button();
-            this.btnAddCategory = new Guna.UI2.WinForms.Guna2Button();
+            this.btndeleteProduct = new Guna.UI2.WinForms.Guna2Button();
+            this.btnAddProduct = new Guna.UI2.WinForms.Guna2Button();
             this.productsTableAdapter = new RetailPOSSystem.UI.RetailPOSDBDataSet2TableAdapters.ProductsTableAdapter();
             this.dataGridViewImageColumn1 = new System.Windows.Forms.DataGridViewImageColumn();
             this.dataGridViewImageColumn2 = new System.Windows.Forms.DataGridViewImageColumn();
+            this.btnRefresh = new Guna.UI2.WinForms.Guna2Button();
             this.tableLayoutPanel1.SuspendLayout();
             this.guna2Panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgv2AdminProductTable)).BeginInit();
@@ -90,18 +91,18 @@
             // 
             this.dgv2AdminProductTable.AllowUserToAddRows = false;
             this.dgv2AdminProductTable.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle9.BackColor = System.Drawing.Color.White;
-            this.dgv2AdminProductTable.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.White;
+            this.dgv2AdminProductTable.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             this.dgv2AdminProductTable.AutoGenerateColumns = false;
             this.dgv2AdminProductTable.BackgroundColor = System.Drawing.Color.Gray;
-            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle10.BackColor = System.Drawing.Color.DodgerBlue;
-            dataGridViewCellStyle10.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle10.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.Color.RoyalBlue;
-            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgv2AdminProductTable.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.DodgerBlue;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.RoyalBlue;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgv2AdminProductTable.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.dgv2AdminProductTable.ColumnHeadersHeight = 40;
             this.dgv2AdminProductTable.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
             this.dgv2AdminProductTable.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -113,27 +114,27 @@
             this.EditColumn,
             this.DeleteColumn});
             this.dgv2AdminProductTable.DataSource = this.productsBindingSource;
-            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle11.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle11.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle11.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(69)))), ((int)(((byte)(94)))));
-            dataGridViewCellStyle11.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
-            dataGridViewCellStyle11.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(69)))), ((int)(((byte)(94)))));
-            dataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgv2AdminProductTable.DefaultCellStyle = dataGridViewCellStyle11;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(69)))), ((int)(((byte)(94)))));
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(229)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(71)))), ((int)(((byte)(69)))), ((int)(((byte)(94)))));
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgv2AdminProductTable.DefaultCellStyle = dataGridViewCellStyle3;
             this.dgv2AdminProductTable.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgv2AdminProductTable.GridColor = System.Drawing.Color.Black;
             this.dgv2AdminProductTable.Location = new System.Drawing.Point(0, 0);
             this.dgv2AdminProductTable.Name = "dgv2AdminProductTable";
             this.dgv2AdminProductTable.ReadOnly = true;
             this.dgv2AdminProductTable.RowHeadersVisible = false;
-            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle12.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle12.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle12.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle12.SelectionBackColor = System.Drawing.Color.LightSteelBlue;
-            dataGridViewCellStyle12.SelectionForeColor = System.Drawing.Color.Black;
-            this.dgv2AdminProductTable.RowsDefaultCellStyle = dataGridViewCellStyle12;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.LightSteelBlue;
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.Black;
+            this.dgv2AdminProductTable.RowsDefaultCellStyle = dataGridViewCellStyle4;
             this.dgv2AdminProductTable.Size = new System.Drawing.Size(1165, 695);
             this.dgv2AdminProductTable.TabIndex = 0;
             this.dgv2AdminProductTable.ThemeStyle.AlternatingRowsStyle.BackColor = System.Drawing.Color.White;
@@ -228,10 +229,11 @@
             // 
             // guna2Panel2
             // 
+            this.guna2Panel2.Controls.Add(this.btnRefresh);
             this.guna2Panel2.Controls.Add(this.lblSearchCount);
             this.guna2Panel2.Controls.Add(this.txtSearch);
-            this.guna2Panel2.Controls.Add(this.btndeleteCategory);
-            this.guna2Panel2.Controls.Add(this.btnAddCategory);
+            this.guna2Panel2.Controls.Add(this.btndeleteProduct);
+            this.guna2Panel2.Controls.Add(this.btnAddProduct);
             this.guna2Panel2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.guna2Panel2.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
             this.guna2Panel2.Location = new System.Drawing.Point(3, 3);
@@ -273,35 +275,35 @@
             this.txtSearch.TabIndex = 2;
             this.txtSearch.TextChanged += new System.EventHandler(this.txtSearch_TextChanged);
             // 
-            // btndeleteCategory
+            // btndeleteProduct
             // 
-            this.btndeleteCategory.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btndeleteCategory.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btndeleteCategory.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btndeleteCategory.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btndeleteCategory.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btndeleteCategory.ForeColor = System.Drawing.Color.White;
-            this.btndeleteCategory.Location = new System.Drawing.Point(325, 12);
-            this.btndeleteCategory.Name = "btndeleteCategory";
-            this.btndeleteCategory.Size = new System.Drawing.Size(112, 36);
-            this.btndeleteCategory.TabIndex = 1;
-            this.btndeleteCategory.Text = "Delete Product";
-            this.btndeleteCategory.Click += new System.EventHandler(this.btndeleteProduct_Click);
+            this.btndeleteProduct.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btndeleteProduct.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btndeleteProduct.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btndeleteProduct.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btndeleteProduct.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btndeleteProduct.ForeColor = System.Drawing.Color.White;
+            this.btndeleteProduct.Location = new System.Drawing.Point(325, 12);
+            this.btndeleteProduct.Name = "btndeleteProduct";
+            this.btndeleteProduct.Size = new System.Drawing.Size(112, 36);
+            this.btndeleteProduct.TabIndex = 1;
+            this.btndeleteProduct.Text = "Delete Product";
+            this.btndeleteProduct.Click += new System.EventHandler(this.btndeleteProduct_Click);
             // 
-            // btnAddCategory
+            // btnAddProduct
             // 
-            this.btnAddCategory.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
-            this.btnAddCategory.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
-            this.btnAddCategory.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
-            this.btnAddCategory.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
-            this.btnAddCategory.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.btnAddCategory.ForeColor = System.Drawing.Color.White;
-            this.btnAddCategory.Location = new System.Drawing.Point(185, 12);
-            this.btnAddCategory.Name = "btnAddCategory";
-            this.btnAddCategory.Size = new System.Drawing.Size(134, 36);
-            this.btnAddCategory.TabIndex = 0;
-            this.btnAddCategory.Text = "Add New Product";
-            this.btnAddCategory.Click += new System.EventHandler(this.btnAddProduct_Click);
+            this.btnAddProduct.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnAddProduct.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnAddProduct.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnAddProduct.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnAddProduct.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnAddProduct.ForeColor = System.Drawing.Color.White;
+            this.btnAddProduct.Location = new System.Drawing.Point(185, 12);
+            this.btnAddProduct.Name = "btnAddProduct";
+            this.btnAddProduct.Size = new System.Drawing.Size(134, 36);
+            this.btnAddProduct.TabIndex = 0;
+            this.btnAddProduct.Text = "Add New Product";
+            this.btnAddProduct.Click += new System.EventHandler(this.btnAddProduct_Click);
             // 
             // productsTableAdapter
             // 
@@ -322,6 +324,21 @@
             this.dataGridViewImageColumn2.Image = global::RetailPOSSystem.UI.Properties.Resources.Trash;
             this.dataGridViewImageColumn2.Name = "dataGridViewImageColumn2";
             this.dataGridViewImageColumn2.Width = 77;
+            // 
+            // btnRefresh
+            // 
+            this.btnRefresh.DisabledState.BorderColor = System.Drawing.Color.DarkGray;
+            this.btnRefresh.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray;
+            this.btnRefresh.DisabledState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(169)))), ((int)(((byte)(169)))), ((int)(((byte)(169)))));
+            this.btnRefresh.DisabledState.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(141)))), ((int)(((byte)(141)))), ((int)(((byte)(141)))));
+            this.btnRefresh.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnRefresh.ForeColor = System.Drawing.Color.White;
+            this.btnRefresh.Location = new System.Drawing.Point(443, 12);
+            this.btnRefresh.Name = "btnRefresh";
+            this.btnRefresh.Size = new System.Drawing.Size(114, 37);
+            this.btnRefresh.TabIndex = 5;
+            this.btnRefresh.Text = "Refresh";
+            this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
             // 
             // ProductController
             // 
@@ -349,8 +366,8 @@
         private Guna.UI2.WinForms.Guna2Panel guna2Panel1;
         private Guna.UI2.WinForms.Guna2DataGridView dgv2AdminProductTable;
         private Guna.UI2.WinForms.Guna2Panel guna2Panel2;
-        private Guna.UI2.WinForms.Guna2Button btndeleteCategory;
-        private Guna.UI2.WinForms.Guna2Button btnAddCategory;
+        private Guna.UI2.WinForms.Guna2Button btndeleteProduct;
+        private Guna.UI2.WinForms.Guna2Button btnAddProduct;
         private System.Windows.Forms.Label lblSearchCount;
         private Guna.UI2.WinForms.Guna2TextBox txtSearch;
         private System.Windows.Forms.BindingSource productsBindingSource;
@@ -365,5 +382,6 @@
         private System.Windows.Forms.DataGridViewImageColumn DeleteColumn;
         private System.Windows.Forms.DataGridViewImageColumn dataGridViewImageColumn1;
         private System.Windows.Forms.DataGridViewImageColumn dataGridViewImageColumn2;
+        private Guna.UI2.WinForms.Guna2Button btnRefresh;
     }
 }
