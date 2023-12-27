@@ -93,9 +93,9 @@
             this.cmbRole.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(88)))), ((int)(((byte)(112)))));
             this.cmbRole.ItemHeight = 30;
             this.cmbRole.Items.AddRange(new object[] {
-            "Admin",
-            "Manager",
-            "Cashier"});
+            "admin",
+            "manager",
+            "cashier"});
             this.cmbRole.Location = new System.Drawing.Point(185, 298);
             this.cmbRole.Name = "cmbRole";
             this.cmbRole.Size = new System.Drawing.Size(200, 36);
