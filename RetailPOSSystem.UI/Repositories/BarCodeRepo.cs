@@ -12,7 +12,7 @@ namespace RetailPOSSystem.UI.Repositories
 {
     internal class BarCodeRepo
     {
-        // Add a new BarCode
+        
         public void AddBarCode(BarCodeModel barCode)
         {
             string query = "INSERT INTO BarCodes (ProductID, BarCode) VALUES (@ProductID, @BarCode)";
@@ -24,7 +24,7 @@ namespace RetailPOSSystem.UI.Repositories
             DatabaseHelper.ExecuteNonQuery(query, parameters);
         }
 
-        // Update a BarCode
+        
         public void UpdateBarCode(BarCodeModel barCode)
         {
             string query = "UPDATE BarCodes SET ProductID = @ProductID, BarCode = @BarCode WHERE BarCodeID = @BarCodeID";
@@ -37,7 +37,7 @@ namespace RetailPOSSystem.UI.Repositories
             DatabaseHelper.ExecuteNonQuery(query, parameters);
         }
 
-        // Delete a BarCode
+        
         public void DeleteBarCode(int id)
         {
             string query = "DELETE FROM BarCodes WHERE BarCodeID = @BarCodeID";
@@ -48,7 +48,7 @@ namespace RetailPOSSystem.UI.Repositories
             DatabaseHelper.ExecuteNonQuery(query, parameters);
         }
 
-        // Search BarCodes by ProductID
+        
         public List<BarCodeModel> SearchBarCodesByProductID(int productId)
         {
             string query = "SELECT * FROM BarCodes WHERE ProductID = @ProductID";
@@ -59,7 +59,7 @@ namespace RetailPOSSystem.UI.Repositories
             return ExecuteBarCodeSearch(query, parameters);
         }
 
-        // Search BarCodes by BarCode
+       
         public List<BarCodeModel> SearchBarCodesByBarCode(string barCode)
         {
             string query = "SELECT * FROM BarCodes WHERE BarCode = @BarCode";

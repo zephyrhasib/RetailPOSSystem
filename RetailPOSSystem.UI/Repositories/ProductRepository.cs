@@ -12,7 +12,7 @@ namespace RetailPOSSystem.UI.Repositories
 {
     internal class ProductRepository
     {
-        // Convert DataRow to ProductModel
+        
     private ProductModel ConvertDataRowToProductModel(DataRow row)
         {
             return new ProductModel
@@ -26,7 +26,7 @@ namespace RetailPOSSystem.UI.Repositories
             };
         }
 
-        // Create SQL parameters from ProductModel
+        
         private SqlParameter[] GetProductSqlParameters(ProductModel product)
         {
             return new SqlParameter[]
@@ -65,7 +65,7 @@ namespace RetailPOSSystem.UI.Repositories
             string query = "UPDATE Products SET  ProductName = @ProductName, ProductDescription = @ProductDescription, Price = @Price, StockQuantity = @StockQuantity WHERE ProductID = @ProductID";
             SqlParameter[] parameters = GetProductSqlParameters(product).Concat(new SqlParameter[] { new SqlParameter("@ProductID", product.ProductID) }).ToArray();
             int rowsAffected = DatabaseHelper.ExecuteNonQuery(query, parameters);
-            return rowsAffected > 0; // Return true if any rows were affected
+            return rowsAffected > 0; 
         }
 
 
@@ -78,12 +78,12 @@ namespace RetailPOSSystem.UI.Repositories
         new SqlParameter("@ProductID", productId)
             };
             int rowsAffected = DatabaseHelper.ExecuteNonQuery(query, parameters);
-            return rowsAffected > 0; // Return true if any rows were affected
+            return rowsAffected > 0; 
         }
 
 
 
-        // Search (Get All) Products by ProductName
+        
         public List<ProductModel> SearchProductsByProductName(string productName)
         {
             string query = "SELECT * FROM Products WHERE ProductName LIKE @ProductName";
@@ -123,8 +123,32 @@ namespace RetailPOSSystem.UI.Repositories
             string query = "INSERT INTO Products (ProductName, ProductDescription, Price, StockQuantity) VALUES (@ProductName, @ProductDescription, @Price, @StockQuantity)";
             SqlParameter[] parameters = GetProductSqlParameters(product);
             int rowsAffected = DatabaseHelper.ExecuteNonQuery(query, parameters);
-            return rowsAffected > 0; // Return true if one or more rows were affected
+            return rowsAffected > 0; 
         }
 
+        public List<ProductViewModel> GetAllProducts()
+        {
+            List<ProductViewModel> products = new List<ProductViewModel>();
+            string query = "SELECT * FROM ProductDetailsView"; 
+
+            DataTable result = DatabaseHelper.ExecuteQuery(query);
+
+            foreach (DataRow row in result.Rows)
+            {
+                var product = new ProductViewModel
+                {
+                    ProductID = Convert.ToInt32(row["ProductID"]),
+                    ProductName = row["ProductName"].ToString(),
+                    Price = Convert.ToDecimal(row["Price"]),
+                    StockQuantity = Convert.ToInt32(row["StockQuantity"]),
+                    BrandName = row["BrandName"].ToString(),
+                    CategoryName = row["CategoryName"].ToString(),
+                    BarCode = row["BarCode"].ToString()
+                };
+                products.Add(product);
+            }
+
+            return products;
+        }
     }
 }

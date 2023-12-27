@@ -12,7 +12,7 @@ namespace RetailPOSSystem.UI.Repositories
 {
     internal class SaleRepository
     {
-        // Convert DataRow to SaleModel
+       
         private SaleModel ConvertDataRowToSaleModel(DataRow row)
         {
             return new SaleModel
@@ -26,7 +26,7 @@ namespace RetailPOSSystem.UI.Repositories
             };
         }
 
-        // Create SQL parameters from SaleModel
+        
         private SqlParameter[] GetSaleSqlParameters(SaleModel sale)
         {
             return new SqlParameter[]
@@ -38,7 +38,7 @@ namespace RetailPOSSystem.UI.Repositories
             };
         }
 
-        // Add (Create) a Sale
+        
         public int AddSales(SaleModel sale)
         {
             string query = "INSERT INTO Sales (CustomerID, EmployeeID, TotalSaleAmount, PaymentMethodID, SaleDate) VALUES (@CustomerID, @EmployeeID, @TotalSaleAmount, @PaymentMethodID, GETDATE())";
@@ -48,22 +48,22 @@ namespace RetailPOSSystem.UI.Repositories
 
         public int AddSale(SaleModel sale)
         {
-            // The SQL query now includes 'GETDATE()' for the SaleDate column
+            
             string query = "INSERT INTO Sales (CustomerID, EmployeeID, PaymentMethodID, SaleDate) VALUES (@CustomerID, @EmployeeID, @PaymentMethodID, GETDATE()); SELECT SCOPE_IDENTITY();";
 
-            // Initialize SQL parameters
+           
             SqlParameter[] parameters = {
             new SqlParameter("@CustomerID", sale.CustomerID),
             new SqlParameter("@EmployeeID", sale.EmployeeID),
             new SqlParameter("@PaymentMethodID", sale.PaymentMethodID)
             };
 
-            // Execute the query and return the new SaleID
+           
             object result = DatabaseHelper.ExecuteScalar(query, parameters);
             return Convert.ToInt32(result);
         }
 
-        // Get (Read) a Sale by ID
+        
         public SaleModel GetSale(int id)
         {
             string query = "SELECT * FROM Sales WHERE SaleID = @SaleID";
@@ -80,7 +80,7 @@ namespace RetailPOSSystem.UI.Repositories
             return null;
         }
 
-        // Update a Sale
+       
         public int UpdateSale(SaleModel sale)
         {
             string query = "UPDATE Sales SET CustomerID = @CustomerID, EmployeeID = @EmployeeID, TotalSaleAmount = @TotalSaleAmount, PaymentMethodID = @PaymentMethodID WHERE SaleID = @SaleID";
@@ -88,7 +88,7 @@ namespace RetailPOSSystem.UI.Repositories
             return DatabaseHelper.ExecuteNonQuery(query, parameters);
         }
 
-        // Delete a Sale
+        
         public int DeleteSale(int id)
         {
             string query = "DELETE FROM Sales WHERE SaleID = @SaleID";
@@ -99,7 +99,7 @@ namespace RetailPOSSystem.UI.Repositories
             return DatabaseHelper.ExecuteNonQuery(query, parameters);
         }
 
-        // Get All Sales for Admin/Manager View
+        
         public List<SaleModel> GetAllSales()
         {
             string query = "SELECT * FROM Sales";
@@ -114,7 +114,7 @@ namespace RetailPOSSystem.UI.Repositories
             return sales;
         }
 
-        // Get Sales by EmployeeID - for Cashier's View
+        
         public List<SaleModel> GetSalesByEmployeeID(int employeeId)
         {
             string query = "SELECT * FROM Sales WHERE EmployeeID = @EmployeeID";

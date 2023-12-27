@@ -15,7 +15,7 @@ namespace RetailPOSSystem.UI.Services
 
         public int StartNewSale(SaleModel sale)
         {
-            // Assuming AddSale method in SaleRepository returns the new SaleID.
+           
             return saleRepository.AddSale(sale);
         }
 
@@ -25,6 +25,6 @@ namespace RetailPOSSystem.UI.Services
             saleLineItemRepository.AddSaleLineItem(item);
         }
 
-        // Additional methods can be added here as needed
+       
     }
 }

@@ -23,13 +23,13 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
 
         private void AdjustCellSpacing()
         {
-            int rowHeight = 30; // Adjust this as per your design
-            int verticalPadding = 10; // Spacing between cells
+            int rowHeight = 30; 
+            int verticalPadding = 10; 
 
             dgv2AdminExpenseTable.RowTemplate.Height = rowHeight + verticalPadding;
-            dgv2AdminExpenseTable.BackgroundColor = this.BackColor; // Set the DataGridView's background color to match the form's background
+            dgv2AdminExpenseTable.BackgroundColor = this.BackColor; 
 
-            // Set padding for each cell
+            
             foreach (DataGridViewColumn col in dgv2AdminExpenseTable.Columns)
             {
                 col.DefaultCellStyle.Padding = new Padding(0, verticalPadding / 2, 0, verticalPadding / 2);
@@ -106,7 +106,7 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
             if (dgv2AdminExpenseTable.SelectedRows.Count > 0)
             {
                 int rowIndex = dgv2AdminExpenseTable.SelectedRows[0].Index;
-                if (rowIndex >= 0) // Ensure the selected row index is valid
+                if (rowIndex >= 0) 
                 {
                     int expenseId = Convert.ToInt32(dgv2AdminExpenseTable.Rows[rowIndex].Cells["dgv3ExpenseID"].Value);
                     ConfirmAndDeleteExpense(expenseId);
@@ -144,7 +144,7 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
             if (string.IsNullOrWhiteSpace(searchQuery))
             {
                 searchResults = repo.GetAllExpenses();
-                lblSearchCount.Text = "0"; // Reset the count when the search query is cleared
+                lblSearchCount.Text = "0"; 
             }
             else if (IsDate(searchQuery, out DateTime searchDate) && IsSqlDateRangeValid(searchDate))
             {
@@ -175,8 +175,18 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
         private void btnRefresh_Click(object sender, EventArgs e)
         {
             LoadExpenseData();
-            lblSearchCount.Text = "0"; // Reset search count on refresh
-            txtSearch.Text = string.Empty; // Clear search query on refresh
+            lblSearchCount.Text = "0"; 
+            txtSearch.Text = string.Empty; 
+        }
+
+        private void btnAllocateSalary_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void guna2Panel2_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

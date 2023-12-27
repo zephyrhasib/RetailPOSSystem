@@ -49,7 +49,7 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
                 HomeTown = txtHomeTown.Text,
                 Division = txtDivision.Text,
                 Salary = decimal.Parse(txtSalary.Text),
-                JoinDate = DateTime.Now, // Assuming the join date is set to the current date
+                JoinDate = DateTime.Now, 
                 EmployeeType = comboEmployeeType.SelectedItem.ToString()
             };
 
@@ -69,22 +69,32 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
         {
             bool isValid = true;
 
-            // Text fields validation
+            
             isValid &= ValidationHelper.IsValidString(txtFirstName.Text);
             isValid &= ValidationHelper.IsValidString(txtLastName.Text);
             isValid &= ValidationHelper.IsValidEmail(txtEmail.Text);
             isValid &= ValidationHelper.IsValidString(txtPhone.Text);
-            // ... Add other text field validations as needed
+            
 
-            // ComboBox fields validation
-            isValid &= comboGender.SelectedItem != null; // Ensure a gender is selected
-            isValid &= comboEmployeeType.SelectedItem != null; // Ensure an employee type is selected
+            
+            isValid &= comboGender.SelectedItem != null; 
+            isValid &= comboEmployeeType.SelectedItem != null; 
 
-            // Date field validation
-            isValid &= datePickerBirthdate.Value != default(DateTime); // Check if a birthdate is selected
-                                                                       // Note: Adjust this condition based on how you want to handle default dates
+           
+            isValid &= datePickerBirthdate.Value != default(DateTime); 
+                                                                       
 
             return isValid;
+        }
+
+        private void label7_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtSalary_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

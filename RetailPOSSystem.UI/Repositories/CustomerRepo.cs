@@ -12,7 +12,7 @@ namespace RetailPOSSystem.UI.Repositories
 {
     internal class CustomerRepo
     {
-        // Add a new Customer
+        
         public void AddCustomer(CustomerModel customer)
         {
             string query = "INSERT INTO Customers (CustomerName, PhoneNumber, CustomerEmail, CustomerAddress) VALUES (@CustomerName, @PhoneNumber, @CustomerEmail, @CustomerAddress)";
@@ -26,7 +26,7 @@ namespace RetailPOSSystem.UI.Repositories
             DatabaseHelper.ExecuteNonQuery(query, parameters);
         }
 
-        // Delete a Customer
+        
         public void DeleteCustomer(int id)
         {
             string query = "DELETE FROM Customers WHERE CustomerID = @CustomerID";
@@ -37,7 +37,7 @@ namespace RetailPOSSystem.UI.Repositories
             DatabaseHelper.ExecuteNonQuery(query, parameters);
         }
 
-        // Search Customers by PhoneNumber
+        
         public List<CustomerModel> SearchCustomersByPhoneNumber(string phoneNumber)
         {
             string query = "SELECT * FROM Customers WHERE PhoneNumber LIKE @PhoneNumber";
@@ -48,7 +48,7 @@ namespace RetailPOSSystem.UI.Repositories
             return ExecuteCustomerSearch(query, parameters);
         }
 
-        // Search Customers by Name
+       
         public List<CustomerModel> SearchCustomersByName(string name)
         {
             string query = "SELECT * FROM Customers WHERE CustomerName LIKE @CustomerName";

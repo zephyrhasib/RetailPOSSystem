@@ -12,7 +12,7 @@ namespace RetailPOSSystem.UI.Repositories
 {
     internal class PaymentMethodRepo
     {
-        // Add a new Payment Method
+      
         public void AddPaymentMethod(PaymentMethodModel method)
         {
             string query = "INSERT INTO PaymentMethods (MethodName) VALUES (@MethodName)";
@@ -23,7 +23,7 @@ namespace RetailPOSSystem.UI.Repositories
             DatabaseHelper.ExecuteNonQuery(query, parameters);
         }
 
-        // Get a Payment Method by ID
+        
         public PaymentMethodModel GetPaymentMethod(int id)
         {
             string query = "SELECT * FROM PaymentMethods WHERE PaymentMethodID = @PaymentMethodID";
@@ -44,7 +44,7 @@ namespace RetailPOSSystem.UI.Repositories
             return null;
         }
 
-        // Update a Payment Method
+       
         public void UpdatePaymentMethod(PaymentMethodModel method)
         {
             string query = "UPDATE PaymentMethods SET MethodName = @MethodName WHERE PaymentMethodID = @PaymentMethodID";
@@ -56,7 +56,7 @@ namespace RetailPOSSystem.UI.Repositories
             DatabaseHelper.ExecuteNonQuery(query, parameters);
         }
 
-        // Delete a Payment Method
+        
         public void DeletePaymentMethod(int id)
         {
             string query = "DELETE FROM PaymentMethods WHERE PaymentMethodID = @PaymentMethodID";
@@ -67,7 +67,7 @@ namespace RetailPOSSystem.UI.Repositories
             DatabaseHelper.ExecuteNonQuery(query, parameters);
         }
 
-        // Get all Payment Methods (for admin and manager)
+        
         public List<PaymentMethodModel> GetAllPaymentMethods()
         {
             string query = "SELECT * FROM PaymentMethods";

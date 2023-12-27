@@ -125,10 +125,10 @@ namespace RetailPOSSystem.UI.Repositories
                     ExpenseName = row["ExpenseName"].ToString(),
                     Amount = Convert.ToDecimal(row["Amount"]),
                     ExpenseDate = Convert.ToDateTime(row["ExpenseDate"]),
-                    // Populate other fields if necessary
+                    
                 };
             }
-            return null; // Or throw an exception if preferred
+            return null; 
         }
     }
 }

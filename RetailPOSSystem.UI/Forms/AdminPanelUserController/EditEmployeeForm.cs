@@ -29,7 +29,7 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
             var employee = employeeRepo.GetEmployeeById(employeeId);
             if (employee != null)
             {
-                // Populate fields
+               
                 txtFirstName.Text = employee.FirstName;
                 txtLastName.Text = employee.LastName;
                 txtEmail.Text = employee.Email;
@@ -54,14 +54,14 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            // Validate inputs
+           
             if (!ValidationHelper.IsValidString(txtFirstName.Text) ||
                 !ValidationHelper.IsValidString(txtLastName.Text) ||
                 !ValidationHelper.IsValidString(txtEmail.Text) ||
                 !ValidationHelper.IsValidString(txtPhone.Text) ||
                 !ValidationHelper.IsValidDecimal(txtSalary.Text) ||
-                comboGender.SelectedItem == null || // Check if any gender is selected
-                comboEmployeeType.SelectedItem == null) // Check if any employee type is selected
+                comboGender.SelectedItem == null || 
+                comboEmployeeType.SelectedItem == null) 
             {
                 MessageBox.Show("Please enter valid employee details and make sure all fields are filled.");
                 return;

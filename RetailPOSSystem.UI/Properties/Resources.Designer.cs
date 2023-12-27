@@ -63,6 +63,26 @@ namespace RetailPOSSystem.UI.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Add_2x {
+            get {
+                object obj = ResourceManager.GetObject("Add_2x", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Add_square_light_2x {
+            get {
+                object obj = ResourceManager.GetObject("Add_square_light_2x", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Edit_fill {
             get {
                 object obj = ResourceManager.GetObject("Edit_fill", resourceCulture);
@@ -86,6 +106,16 @@ namespace RetailPOSSystem.UI.Properties {
         internal static System.Drawing.Bitmap Expenses {
             get {
                 object obj = ResourceManager.GetObject("Expenses", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Rectangle_1_1 {
+            get {
+                object obj = ResourceManager.GetObject("Rectangle_1_1", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

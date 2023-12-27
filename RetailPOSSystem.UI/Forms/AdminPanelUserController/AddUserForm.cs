@@ -30,43 +30,43 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            // Validate username
+           
             if (!ValidationHelper.IsValidString(txtUsername.Text))
             {
                 MessageBox.Show("Username cannot be empty.");
                 return;
             }
 
-            // Validate password
+            
             if (!ValidationHelper.IsValidString(txtPassword.Text))
             {
                 MessageBox.Show("Password cannot be empty.");
                 return;
             }
 
-            // Validate password confirmation
+            
             if (txtPassword.Text != txtConfirmPassword.Text)
             {
                 MessageBox.Show("Passwords do not match.");
                 return;
             }
 
-            // Validate role
+         
             if (!ValidationHelper.IsValidString(cmbRole.SelectedItem?.ToString()))
             {
                 MessageBox.Show("Please select a role.");
                 return;
             }
 
-            // Create a new UserModel instance with the input data
+            
             UserModel newUser = new UserModel
             {
                 Username = txtUsername.Text,
-                Password = txtPassword.Text, // Consider hashing the password
+                Password = txtPassword.Text, 
                 Role = cmbRole.SelectedItem.ToString()
             };
 
-            // Save the new user
+            
             if (repo.CreateUser(newUser))
             {
                 MessageBox.Show("User created successfully.");
@@ -77,6 +77,11 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
             {
                 MessageBox.Show("Error creating user.");
             }
+        }
+
+        private void label6_Click(object sender, EventArgs e)
+        {
+
         }
     }
     

@@ -28,12 +28,12 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
         private void StoreInfoController_Load(object sender, EventArgs e)
         {
             LoadStoreInfo();
-            SetEditMode(false); // Start in read-only mode
+            SetEditMode(false); 
         }
         private void LoadStoreInfo()
         {
             StoreInfoRepository repo = new StoreInfoRepository();
-            _originalStoreInfo = repo.GetStoreName(); // Fetch store info once
+            _originalStoreInfo = repo.GetStoreName(); 
 
             if (_originalStoreInfo != null)
             {
@@ -47,22 +47,22 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
         }
         private void SetEditMode(bool editable)
         {
-            // StoreID remains read-only
+          
             txtStoreID.ReadOnly = true;
 
-            // Set other controls
+           
             txtStoreName.ReadOnly = !editable;
             txtStoreAddress.ReadOnly = !editable;
             txtContactNumber.ReadOnly = !editable;
             txtEmail.ReadOnly = !editable;
             txtAdditionalInfo.ReadOnly = !editable;
 
-            btnSave.Enabled = editable; // Enable Save button only in edit mode
+            btnSave.Enabled = editable; 
         }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            // Validate inputs
+           
             if (!ValidationHelper.IsValidString(txtStoreName.Text))
             {
                 MessageBox.Show("Please enter a valid store name.");
@@ -81,17 +81,17 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
                 return;
             }
 
-            // Optionally validate the email format
+            
             if (!ValidationHelper.IsValidEmail(txtEmail.Text))
             {
                 MessageBox.Show("Please enter a valid email address.");
                 return;
             }
 
-            // Create the updated store information
+            
             StoreInfoModel updatedStoreInfo = new StoreInfoModel
             {
-                StoreID = _originalStoreInfo.StoreID, // Use the original StoreID
+                StoreID = _originalStoreInfo.StoreID, 
                 StoreName = txtStoreName.Text,
                 StoreAddress = txtStoreAddress.Text,
                 ContactNumber = txtContactNumber.Text,
@@ -99,14 +99,14 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
                 AdditionalInfo = txtAdditionalInfo.Text
             };
 
-            // Update store information in database
+            
             StoreInfoRepository repo = new StoreInfoRepository();
             if (repo.UpdateStoreInfo(updatedStoreInfo))
             {
                 MessageBox.Show("Store information updated successfully.");
-                _originalStoreInfo = updatedStoreInfo; // Update the original data
-                SetEditMode(false); // Turn off edit mode
-                LoadStoreInfo(); // Refresh the displayed information
+                _originalStoreInfo = updatedStoreInfo; 
+                SetEditMode(false); 
+                LoadStoreInfo(); 
             }
             else
             {
@@ -122,7 +122,7 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
         private StoreInfoModel _originalStoreInfo;
         private void btnCancel_Click(object sender, EventArgs e)
         {
-            // Restore the original values
+            
             if (_originalStoreInfo != null)
             {
                 txtStoreName.Text = _originalStoreInfo.StoreName;
@@ -132,7 +132,7 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
                 txtAdditionalInfo.Text = _originalStoreInfo.AdditionalInfo;
             }
 
-            SetEditMode(false); // Turn off edit mode
+            SetEditMode(false); 
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -141,6 +141,11 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
         }
 
         private void txtAdditionalInfo_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void guna2Panel2_Paint(object sender, PaintEventArgs e)
         {
 
         }

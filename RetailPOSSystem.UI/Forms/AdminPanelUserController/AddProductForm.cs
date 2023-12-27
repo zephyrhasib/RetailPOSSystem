@@ -27,14 +27,14 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            // Validate product name and description
+            
             if (!ValidationHelper.IsValidString(txtProductName.Text) || !ValidationHelper.IsValidString(txtProductDescription.Text))
             {
                 MessageBox.Show("Please enter valid product name and description.");
                 return;
             }
 
-            // Validate and parse price and stock quantity
+            
             if (!ValidationHelper.IsValidDecimal(txtPrice.Text) || !ValidationHelper.IsValidInt(txtStockQuantity.Text))
             {
                 MessageBox.Show("Please enter a valid price and stock quantity.");
@@ -44,7 +44,7 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
             decimal price = Convert.ToDecimal(txtPrice.Text);
             int stockQuantity = Convert.ToInt32(txtStockQuantity.Text);
 
-            // Create a new ProductModel instance
+           
             ProductModel newProduct = new ProductModel
             {
                 ProductName = txtProductName.Text,
@@ -53,13 +53,13 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
                 StockQuantity = stockQuantity
             };
 
-            // Add product to database
+            
             ProductRepository repo = new ProductRepository();
             if (repo.AddProduct(newProduct))
             {
                 MessageBox.Show("Product added successfully.");
-                this.DialogResult = DialogResult.OK; // Indicate success
-                this.Close(); // Close the form
+                this.DialogResult = DialogResult.OK; 
+                this.Close();
             }
             else
             {

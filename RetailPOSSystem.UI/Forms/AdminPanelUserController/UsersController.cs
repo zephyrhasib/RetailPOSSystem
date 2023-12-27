@@ -24,13 +24,13 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
 
         private void AdjustCellSpacing()
         {
-            int rowHeight = 30; // Adjust this as per your design
-            int verticalPadding = 10; // Spacing between cells
+            int rowHeight = 30; 
+            int verticalPadding = 10; 
 
             dgv4AdminUserTable.RowTemplate.Height = rowHeight + verticalPadding;
-            dgv4AdminUserTable.BackgroundColor = this.BackColor; // Set the DataGridView's background color to match the form's background
+            dgv4AdminUserTable.BackgroundColor = this.BackColor; 
 
-            // Set padding for each cell
+            
             foreach (DataGridViewColumn col in dgv4AdminUserTable.Columns)
             {
                 col.DefaultCellStyle.Padding = new Padding(0, verticalPadding / 2, 0, verticalPadding / 2);
@@ -60,7 +60,7 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
 
         private void dgv4AdminUserTable_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex == -1) return; // Ignore header clicks
+            if (e.RowIndex == -1) return; 
 
             int userId = Convert.ToInt32(dgv4AdminUserTable.Rows[e.RowIndex].Cells["dgv4UserID"].Value);
 
@@ -112,7 +112,7 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
             if (dgv4AdminUserTable.SelectedRows.Count > 0)
             {
                 int rowIndex = dgv4AdminUserTable.SelectedRows[0].Index;
-                if (rowIndex >= 0) // Ensure the selected row index is valid
+                if (rowIndex >= 0) 
                 {
                     int userId = Convert.ToInt32(dgv4AdminUserTable.Rows[rowIndex].Cells["dgv4UserID"].Value);
                     ConfirmAndDeleteUser(userId);
@@ -148,6 +148,11 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
             }
 
             dgv4AdminUserTable.DataSource = new BindingList<UserModel>(searchResults);
+
+        }
+
+        private void guna2Panel2_Paint(object sender, PaintEventArgs e)
+        {
 
         }
     }

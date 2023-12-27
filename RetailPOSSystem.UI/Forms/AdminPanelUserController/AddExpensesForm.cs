@@ -27,7 +27,7 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            // Validate inputs
+            
             if (!ValidationHelper.IsValidString(txtExpenseName.Text))
             {
                 MessageBox.Show("Please enter a valid expense name.");
@@ -40,7 +40,7 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
                 return;
             }
 
-            // Create new expense model
+            
             ExpenseModel newExpense = new ExpenseModel
             {
                 ExpenseName = txtExpenseName.Text,
@@ -48,7 +48,7 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
                 ExpenseDate = datePickerExpenseDate.Value
             };
 
-            // Save to database
+            
             ExpenseRepo repo = new ExpenseRepo();
             if (repo.AddExpense(newExpense))
             {

@@ -35,13 +35,13 @@ namespace RetailPOSSystem.UI.Forms.Controller
 
         private void AdjustCellSpacing()
         {
-            int rowHeight = 30; // Adjust this as per your design
-            int verticalPadding = 10; // Spacing between cells
+            int rowHeight = 30; 
+            int verticalPadding = 10; 
 
             guna2DataGridView1.RowTemplate.Height = rowHeight + verticalPadding;
-            guna2DataGridView1.BackgroundColor = this.BackColor; // Set the DataGridView's background color to match the form's background
+            guna2DataGridView1.BackgroundColor = this.BackColor;
 
-            // Set padding for each cell
+            
             foreach (DataGridViewColumn col in guna2DataGridView1.Columns)
             {
                 col.DefaultCellStyle.Padding = new Padding(0, verticalPadding / 2, 0, verticalPadding / 2);
@@ -62,7 +62,7 @@ namespace RetailPOSSystem.UI.Forms.Controller
         {
             if (e.RowIndex == -1)
             {
-                return; // Do nothing, it's a header click
+                return; 
             }
             if (e.ColumnIndex == guna2DataGridView1.Columns["DeleteColumn"].Index)
             {
@@ -97,28 +97,28 @@ namespace RetailPOSSystem.UI.Forms.Controller
             string categoryName = guna2DataGridView1.Rows[rowIndex].Cells["dgv1categoryName"].Value.ToString();
             string description = guna2DataGridView1.Rows[rowIndex].Cells["dgv1Description"].Value.ToString();
 
-            // Create an instance of your UserControl, passing in the required parameters
+            
             EditCategoriesController editController = new EditCategoriesController(categoryId, categoryName, description);
 
-            // Create a new Form to act as a container for the UserControl
+            
             Form containerForm = new Form
             {
                 StartPosition = FormStartPosition.CenterScreen,
                 FormBorderStyle = FormBorderStyle.FixedDialog,
-                Width = editController.Width + 16, // Adjust the size as needed
-                Height = editController.Height + 39, // Adjust the size as needed
+                Width = editController.Width + 16, 
+                Height = editController.Height + 39, 
                 MaximizeBox = false,
                 MinimizeBox = false
             };
 
-            // Add the UserControl to the Form
+            
             containerForm.Controls.Add(editController);
             editController.Dock = DockStyle.Fill;
 
-            // Show the Form as a dialog
+            
             var dialogResult = containerForm.ShowDialog();
 
-            // Refresh the DataGridView if needed (assuming the UserControl updates IsSuccessful upon successful edit)
+            
             if (dialogResult == DialogResult.OK || editController.IsSuccessful)
             {
                 RefreshDataGridView();
@@ -126,7 +126,7 @@ namespace RetailPOSSystem.UI.Forms.Controller
         }
         public event EventHandler<int> EditCategory;
 
-        // This method is called when the Edit button is clicked
+        
         private void OnEditButtonClicked(int categoryId)
         {
             EditCategory?.Invoke(this, categoryId);
@@ -135,8 +135,8 @@ namespace RetailPOSSystem.UI.Forms.Controller
         {
             CategoriesRepository repo = new CategoriesRepository();
             DataTable dt = repo.GetAllCategories();
-            guna2DataGridView1.DataSource = null; // Clear existing binding
-            guna2DataGridView1.DataSource = dt;   // Set new data source
+            guna2DataGridView1.DataSource = null; 
+            guna2DataGridView1.DataSource = dt;   
         }
 
         private void RefreshDataGridView()
@@ -155,7 +155,7 @@ namespace RetailPOSSystem.UI.Forms.Controller
             AddCategoryForm addForm = new AddCategoryForm();
             if (addForm.ShowDialog() == DialogResult.OK)
             {
-                // If the category was added successfully, refresh the data grid view
+                
                 RefreshDataGridView();
             }
 
@@ -209,14 +209,14 @@ namespace RetailPOSSystem.UI.Forms.Controller
 
             guna2DataGridView1.DataSource = searchResults;
 
-            // Update the label to display only the number of matches, or reset to zero if no matches or search query is empty
+            
             if (string.IsNullOrWhiteSpace(searchQuery) || searchResults.Rows.Count == 0)
             {
-                lblSearchCount.Text = "0"; // Reset to zero if no search query or no matches found
+                lblSearchCount.Text = "0"; 
             }
             else
             {
-                lblSearchCount.Text = searchResults.Rows.Count.ToString(); // Display number of matches
+                lblSearchCount.Text = searchResults.Rows.Count.ToString(); 
             }
         }
 

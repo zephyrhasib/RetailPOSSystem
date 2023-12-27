@@ -12,7 +12,7 @@ namespace RetailPOSSystem.UI.Repositories
 {
     internal class InventoryAdjustmentRepo
     {
-        // Convert DataRow to InventoryAdjustmentModel
+        
         private InventoryAdjustmentModel ConvertDataRowToInventoryAdjustmentModel(DataRow row)
         {
             return new InventoryAdjustmentModel
@@ -26,7 +26,7 @@ namespace RetailPOSSystem.UI.Repositories
             };
         }
 
-        // Create SQL parameters from InventoryAdjustmentModel
+        
         private SqlParameter[] GetInventoryAdjustmentSqlParameters(InventoryAdjustmentModel adjustment)
         {
             return new SqlParameter[]
@@ -40,7 +40,7 @@ namespace RetailPOSSystem.UI.Repositories
             };
         }
 
-        // Add (Create) an Inventory Adjustment
+        
         public int AddInventoryAdjustment(InventoryAdjustmentModel adjustment)
         {
             string query = "INSERT INTO InventoryAdjustments (ProductID, AdjustmentQuantity, AdjustmentReason, AdjustmentDate, EmployeeID) VALUES (@ProductID, @AdjustmentQuantity, @AdjustmentReason, @AdjustmentDate, @EmployeeID)";
@@ -48,7 +48,7 @@ namespace RetailPOSSystem.UI.Repositories
             return DatabaseHelper.ExecuteNonQuery(query, parameters);
         }
 
-        // Get (Read) an Inventory Adjustment by ID
+        
         public InventoryAdjustmentModel GetInventoryAdjustment(int id)
         {
             string query = "SELECT * FROM InventoryAdjustments WHERE InventoryAdjustmentID = @InventoryAdjustmentID";
@@ -65,7 +65,7 @@ namespace RetailPOSSystem.UI.Repositories
             return null;
         }
 
-        // Update an Inventory Adjustment
+        
         public int UpdateInventoryAdjustment(InventoryAdjustmentModel adjustment)
         {
             string query = "UPDATE InventoryAdjustments SET ProductID = @ProductID, AdjustmentQuantity = @AdjustmentQuantity, AdjustmentReason = @AdjustmentReason, AdjustmentDate = @AdjustmentDate, EmployeeID = @EmployeeID WHERE InventoryAdjustmentID = @InventoryAdjustmentID";
@@ -73,7 +73,7 @@ namespace RetailPOSSystem.UI.Repositories
             return DatabaseHelper.ExecuteNonQuery(query, parameters);
         }
 
-        // Delete an Inventory Adjustment
+        
         public int DeleteInventoryAdjustment(int id)
         {
             string query = "DELETE FROM InventoryAdjustments WHERE InventoryAdjustmentID = @InventoryAdjustmentID";
@@ -84,7 +84,7 @@ namespace RetailPOSSystem.UI.Repositories
             return DatabaseHelper.ExecuteNonQuery(query, parameters);
         }
 
-        // Search (Get All) Inventory Adjustments by ProductID
+        
         public List<InventoryAdjustmentModel> SearchInventoryAdjustmentsByProductID(int productId)
         {
             string query = "SELECT * FROM InventoryAdjustments WHERE ProductID = @ProductID";

@@ -158,6 +158,30 @@
     <Compile Include="Forms\AdminPanelUserController\ExpensesController.Designer.cs">
       <DependentUpon>ExpensesController.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\AdminPanelUserController\MappingForm\AllocateSalaryForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\MappingForm\AllocateSalaryForm.Designer.cs">
+      <DependentUpon>AllocateSalaryForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\MappingForm\AssignCredentialsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\MappingForm\AssignCredentialsForm.Designer.cs">
+      <DependentUpon>AssignCredentialsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\MappingForm\BarcodeAssignerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\MappingForm\BarcodeAssignerForm.Designer.cs">
+      <DependentUpon>BarcodeAssignerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\MappingForm\CategoryAssignerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\AdminPanelUserController\MappingForm\CategoryAssignerForm.Designer.cs">
+      <DependentUpon>CategoryAssignerForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\AdminPanelUserController\ProductController.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -235,9 +259,11 @@
     <Compile Include="Models\ExpenseModel.cs" />
     <Compile Include="Models\InventoryAdjustmentModel.cs" />
     <Compile Include="Models\PaymentMethodModel.cs" />
+    <Compile Include="Models\ProductBrandMapModel.cs" />
     <Compile Include="Models\ProductModel.cs" />
     <Compile Include="Models\ProductsBarCodesMapModel.cs" />
     <Compile Include="Models\ProductsCategoriesMapModel.cs" />
+    <Compile Include="Models\ProductViewModel.cs" />
     <Compile Include="Models\ReportModel.cs" />
     <Compile Include="Models\SaleItemModel.cs" />
     <Compile Include="Models\SaleModel.cs" />
@@ -258,6 +284,7 @@
     <Compile Include="Repositories\SaleLineItemRepository.cs" />
     <Compile Include="Repositories\SaleRepository.cs" />
     <Compile Include="Repositories\StoreInfoRepository.cs" />
+    <Compile Include="Repositories\UserEmployeeMapRepository.cs" />
     <Compile Include="Repositories\UserRepository.cs" />
     <Compile Include="RetailPOSDBDataSet.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -288,6 +315,26 @@
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>RetailPOSDBDataSet5.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="RetailPOSDBDataSet6.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RetailPOSDBDataSet6.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="RetailPOSDBDataSet7.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RetailPOSDBDataSet7.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="RetailPOSDBDataSet8.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RetailPOSDBDataSet8.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="RetailPOSDBDataSet9.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RetailPOSDBDataSet9.xsd</DependentUpon>
     </Compile>
     <Compile Include="Services\AuthenticationService.cs" />
     <Compile Include="Services\EmployeeService.cs" />
@@ -331,6 +378,18 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\AdminPanelUserController\ExpensesController.resx">
       <DependentUpon>ExpensesController.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminPanelUserController\MappingForm\AllocateSalaryForm.resx">
+      <DependentUpon>AllocateSalaryForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminPanelUserController\MappingForm\AssignCredentialsForm.resx">
+      <DependentUpon>AssignCredentialsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminPanelUserController\MappingForm\BarcodeAssignerForm.resx">
+      <DependentUpon>BarcodeAssignerForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\AdminPanelUserController\MappingForm\CategoryAssignerForm.resx">
+      <DependentUpon>CategoryAssignerForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\AdminPanelUserController\ProductController.resx">
       <DependentUpon>ProductController.cs</DependentUpon>
@@ -445,11 +504,57 @@
     <None Include="RetailPOSDBDataSet5.xss">
       <DependentUpon>RetailPOSDBDataSet5.xsd</DependentUpon>
     </None>
+    <None Include="RetailPOSDBDataSet6.xsc">
+      <DependentUpon>RetailPOSDBDataSet6.xsd</DependentUpon>
+    </None>
+    <None Include="RetailPOSDBDataSet6.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>RetailPOSDBDataSet6.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="RetailPOSDBDataSet6.xss">
+      <DependentUpon>RetailPOSDBDataSet6.xsd</DependentUpon>
+    </None>
+    <None Include="RetailPOSDBDataSet7.xsc">
+      <DependentUpon>RetailPOSDBDataSet7.xsd</DependentUpon>
+    </None>
+    <None Include="RetailPOSDBDataSet7.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>RetailPOSDBDataSet7.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="RetailPOSDBDataSet7.xss">
+      <DependentUpon>RetailPOSDBDataSet7.xsd</DependentUpon>
+    </None>
+    <None Include="RetailPOSDBDataSet8.xsc">
+      <DependentUpon>RetailPOSDBDataSet8.xsd</DependentUpon>
+    </None>
+    <None Include="RetailPOSDBDataSet8.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>RetailPOSDBDataSet8.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="RetailPOSDBDataSet8.xss">
+      <DependentUpon>RetailPOSDBDataSet8.xsd</DependentUpon>
+    </None>
+    <None Include="RetailPOSDBDataSet9.xsc">
+      <DependentUpon>RetailPOSDBDataSet9.xsd</DependentUpon>
+    </None>
+    <None Include="RetailPOSDBDataSet9.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>RetailPOSDBDataSet9.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="RetailPOSDBDataSet9.xss">
+      <DependentUpon>RetailPOSDBDataSet9.xsd</DependentUpon>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.7.2">
       <Visible>False</Visible>
@@ -466,6 +571,8 @@
     <None Include="Resources\Image1.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Include="Resources\Add_square_light%402x.png" />
+    <None Include="Resources\Add%402x.png" />
     <Content Include="Resources\Categories.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -488,6 +595,7 @@
     <Content Include="Resources\QuickMartLogo.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <None Include="Resources\Rectangle 1-1.png" />
     <Content Include="Resources\SalesHistory.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

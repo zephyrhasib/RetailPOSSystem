@@ -19,20 +19,19 @@ namespace RetailPOSSystem.UI.Controllers
 
         public UserModel Login(string username, string password)
         {
-            // Authenticate the user
+            
             UserModel user = authService.Authenticate(username, password);
 
-            // If authentication is successful, return the user object
+            
             if (user != null)
             {
                 return user;
             }
 
-            // If authentication fails, return null or handle it as required
+           
             return null;
         }
 
-        // You can add additional methods related to user operations here
-        // For example, methods for user registration, updating user info, etc.
+       
     }
 }

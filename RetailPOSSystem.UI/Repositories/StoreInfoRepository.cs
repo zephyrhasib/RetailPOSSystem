@@ -47,7 +47,7 @@ namespace RetailPOSSystem.UI.Repositories
         new SqlParameter("@ContactNumber", storeInfo.ContactNumber),
         new SqlParameter("@Email", storeInfo.Email),
         new SqlParameter("@AdditionalInfo", storeInfo.AdditionalInfo),
-        new SqlParameter("@StoreID", storeInfo.StoreID) // Assuming StoreID is known
+        new SqlParameter("@StoreID", storeInfo.StoreID) 
             };
 
             int rowsAffected = DatabaseHelper.ExecuteNonQuery(query, parameters);

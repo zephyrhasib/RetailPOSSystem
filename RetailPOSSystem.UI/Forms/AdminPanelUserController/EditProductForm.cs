@@ -15,13 +15,13 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
 {
     public partial class EditProductForm : Form
     {
-        private int ProductId; // Made this non-read-only for setting in the constructor
+        private int ProductId; 
 
         public EditProductForm(int productId)
         {
             InitializeComponent();
-            ProductId = productId; // Set the ProductId
-            this.Load += EditProductForm_Load; // Attach the load event
+            ProductId = productId; 
+            this.Load += EditProductForm_Load; 
         }
 
         private void EditProductForm_Load(object sender, EventArgs e)
@@ -39,13 +39,13 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
             else
             {
                 MessageBox.Show("Error loading product details.");
-                this.Close(); // Close the form if product details cannot be loaded
+                this.Close(); 
             }
         }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            // Validate inputs
+          
             if (!ValidationHelper.IsValidString(txtProductName.Text) ||
                 !ValidationHelper.IsValidString(txtProductDescription.Text) ||
                 !ValidationHelper.IsValidDecimal(txtPrice.Text) ||
@@ -55,10 +55,10 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
                 return;
             }
 
-            // Update product logic
+          
             ProductModel productToUpdate = new ProductModel
             {
-                ProductID = this.ProductId, // Set from constructor
+                ProductID = this.ProductId,
                 ProductName = txtProductName.Text,
                 ProductDescription = txtProductDescription.Text,
                 Price = Convert.ToDecimal(txtPrice.Text),

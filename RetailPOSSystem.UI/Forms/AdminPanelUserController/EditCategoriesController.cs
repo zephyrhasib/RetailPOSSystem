@@ -34,7 +34,7 @@ namespace RetailPOSSystem.UI.Forms.Controller
         public EditCategoriesController()
         {
             InitializeComponent();
-            _categoryId = -1; // Indicate that this is a new category
+            _categoryId = -1; 
         }
 
         private void EditCategoryFormController_Load(object sender, EventArgs e)
@@ -43,7 +43,7 @@ namespace RetailPOSSystem.UI.Forms.Controller
         }
         public event EventHandler SaveCompleted;
 
-        // Call this method when the save operation is successful
+        
         private void OnSaveCompleted()
         {
             SaveCompleted?.Invoke(this, EventArgs.Empty);
@@ -75,6 +75,11 @@ namespace RetailPOSSystem.UI.Forms.Controller
         }
 
         private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void guna2Panel1_Paint(object sender, PaintEventArgs e)
         {
 
         }

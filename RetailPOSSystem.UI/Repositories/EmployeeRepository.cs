@@ -125,7 +125,7 @@ namespace RetailPOSSystem.UI.Repositories
         {
             List<EmployeeModel> employees = new List<EmployeeModel>();
 
-            // Assuming EmployeeType and JoinDate are part of your EmployeeModel
+           
             string query = @"SELECT * FROM Employees 
                      WHERE CAST(EmployeeID AS VARCHAR) LIKE @SearchQuery 
                      OR FirstName LIKE @SearchQuery 

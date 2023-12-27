@@ -31,49 +31,49 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
             UserModel user = repo.GetUserById(userId);
             if (user != null)
             {
-                lblUserID.Text = user.UserID.ToString(); // Display UserID in a label (non-editable)
+                lblUserID.Text = user.UserID.ToString(); 
                 txtUsername.Text = user.Username;
-                // Do not load the password for security reasons
+               
                 cmbRole.SelectedItem = user.Role;
             }
         }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            // Validate username
+            
             if (!ValidationHelper.IsValidString(txtUsername.Text))
             {
                 MessageBox.Show("Username cannot be empty.");
                 return;
             }
 
-            // Validate password - Consider adding more complex password validation as needed
+            
             if (!ValidationHelper.IsValidString(txtPassword.Text))
             {
                 MessageBox.Show("Password cannot be empty.");
                 return;
             }
 
-            // Validate password confirmation
+            
             if (txtPassword.Text != txtConfirmPassword.Text)
             {
                 MessageBox.Show("Passwords do not match.");
                 return;
             }
 
-            // Validate role
+           
             if (!ValidationHelper.IsValidString(cmbRole.SelectedItem?.ToString()))
             {
                 MessageBox.Show("Please select a valid role.");
                 return;
             }
 
-            // Update user logic
+           
             UserModel updatedUser = new UserModel
             {
                 UserID = userId,
                 Username = txtUsername.Text,
-                Password = txtPassword.Text, // Consider hashing the password
+                Password = txtPassword.Text, 
                 Role = cmbRole.SelectedItem.ToString()
             };
 

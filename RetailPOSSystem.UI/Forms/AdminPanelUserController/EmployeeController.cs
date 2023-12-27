@@ -1,4 +1,5 @@
-﻿using RetailPOSSystem.UI.Models;
+﻿using RetailPOSSystem.UI.Forms.AdminPanelUserController.MappingForm;
+using RetailPOSSystem.UI.Models;
 using RetailPOSSystem.UI.Repositories;
 using System;
 using System.Collections.Generic;
@@ -25,13 +26,13 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
 
         private void AdjustCellSpacing()
         {
-            int rowHeight = 30; // Adjust this as per your design
-            int verticalPadding = 10; // Spacing between cells
+            int rowHeight = 30; 
+            int verticalPadding = 10; 
 
             dgv5AdminEmployeeTable.RowTemplate.Height = rowHeight + verticalPadding;
-            dgv5AdminEmployeeTable.BackgroundColor = this.BackColor; // Set the DataGridView's background color to match the form's background
+            dgv5AdminEmployeeTable.BackgroundColor = this.BackColor; 
 
-            // Set padding for each cell
+           
             foreach (DataGridViewColumn col in dgv5AdminEmployeeTable.Columns)
             {
                 col.DefaultCellStyle.Padding = new Padding(0, verticalPadding / 2, 0, verticalPadding / 2);
@@ -130,8 +131,8 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
         private void btnRefresh_Click(object sender, EventArgs e)
         {
             LoadEmployeeData();
-            txtSearch.Text = string.Empty; // Clear search text
-            lblSearchCount.Text = "0"; // Reset search count
+            txtSearch.Text = string.Empty; 
+            lblSearchCount.Text = "0"; 
         }
         private void txtSearch_TextChanged(object sender, EventArgs e)
         {
@@ -140,6 +141,26 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
 
             dgv5AdminEmployeeTable.DataSource = searchResults;
             lblSearchCount.Text = searchResults.Count.ToString();
+        }
+
+        private void btnAssignCredentials_Click(object sender, EventArgs e)
+        {
+            if (dgv5AdminEmployeeTable.SelectedRows.Count > 0)
+            {
+                int employeeId = Convert.ToInt32(dgv5AdminEmployeeTable.SelectedRows[0].Cells["dgv5EmployeeID"].Value);
+                AssignCredentialsForm assignForm = new AssignCredentialsForm(employeeId);
+                assignForm.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("Please select an employee to assign credentials.");
+            }
+
+        }
+
+        private void guna2Panel2_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

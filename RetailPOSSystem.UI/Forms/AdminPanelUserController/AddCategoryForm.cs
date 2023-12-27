@@ -21,10 +21,10 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            string categoryName = txtCategoryName.Text; // Get the category name from the text box
-            string description = txtDescription.Text; // Get the description from the text box
+            string categoryName = txtCategoryName.Text; 
+            string description = txtDescription.Text; 
 
-            // Validate the inputs
+            
             if (!ValidationHelper.IsValidString(categoryName))
             {
                 MessageBox.Show("Please enter a valid category name.");
@@ -41,13 +41,23 @@ namespace RetailPOSSystem.UI.Forms.AdminPanelUserController
             if (repo.AddCategory(categoryName, description))
             {
                 MessageBox.Show("Category added successfully.");
-                this.DialogResult = DialogResult.OK; // Set the dialog result
-                this.Close(); // Close the form
+                this.DialogResult = DialogResult.OK; 
+                this.Close(); 
             }
             else
             {
                 MessageBox.Show("Error adding category.");
             }
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void AddCategoryForm_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -23,8 +23,6 @@ namespace RetailPOSSystem.UI.Forms
         public string UserName { get; set; }
         public string UserRole { get; set; }
 
-        
-
         public AdminDashboard()
         {
             storeInfoRepository = new StoreInfoRepository();
@@ -43,11 +41,10 @@ namespace RetailPOSSystem.UI.Forms
                 { btnMenuOverview, "dashboard.png" },
                 { btnMenuCategories, "Categories.png" },
                 { btnMenuProducts, "Product.png" },
-                { btnMenuSales, "SalesHistory.png" },
                 {btnMenuUsers, "Users.png" },
                 {adminPictureBox,"Stewi.jpg" }
                 
-                 // Add more controls and their corresponding images
+                 
             };
 
 
@@ -68,13 +65,13 @@ namespace RetailPOSSystem.UI.Forms
             catch (FileNotFoundException)
             {
                 MessageBox.Show($"Image file not found: {imagePath}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                // Optionally set a default image or clear the existing image
+               
                 getMenuImage.Image = null;
             }
-            catch (Exception ex) // To catch other possible exceptions
+            catch (Exception ex) 
             {
                 MessageBox.Show($"Error loading image: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                // Handle other exceptions as needed
+                
             }
         }
 
@@ -100,13 +97,13 @@ namespace RetailPOSSystem.UI.Forms
                         case PictureBox pictureBox:
                             pictureBox.Image = Image.FromFile(imagePath);
                             break;
-                            // Add more cases for other control types if needed
+                            
                     }
                 }
                 catch (Exception ex)
                 {
                     MessageBox.Show($"Error loading image for control: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    // Handle the exception as needed
+                    
                 }
             }
         }
@@ -117,7 +114,7 @@ namespace RetailPOSSystem.UI.Forms
             var storeInfo = storeInfoRepository.GetStoreName();
             if (storeInfo != null)
             {
-                tilebtnStoreName.Text = storeInfo.StoreName; // Assuming you have a Label named lblStoreName
+                tilebtnStoreName.Text = storeInfo.StoreName; 
             }
         }
 
@@ -149,13 +146,9 @@ namespace RetailPOSSystem.UI.Forms
             lblUserRole.Text = UserRole;
         }
 
-        //
-
-
-
         private void CategoriesController_EditCategory(object sender, int categoryId)
         {
-            // Assuming EditCategoriesController takes a categoryId as a parameter
+            
             editCategoriesController = new EditCategoriesController(categoryId);
             editCategoriesController.SaveCompleted += EditCategoriesController_SaveCompleted;
             editCategoriesController.Dock = DockStyle.Fill;
@@ -169,12 +162,8 @@ namespace RetailPOSSystem.UI.Forms
             editCategoriesController.Dispose();
             editCategoriesController = null;
             categoriesController.Show();
-            categoriesController.RefreshData(); // Make sure to implement RefreshData method in categoriesController
+            categoriesController.RefreshData(); 
         }
-
-
-
-        //Menu Click Events
 
         private void btnMenuCategories_Click(object sender, EventArgs e)
         {
@@ -198,12 +187,7 @@ namespace RetailPOSSystem.UI.Forms
             gunaCusGraPanel2LayerRow2.Controls.Add(prd1);
         }
 
-        private void btnMenuSales_Click(object sender, EventArgs e)
-        {
-            LoadImageIntoPictureBox("SalesHistory.png");
-            getbtnMenuName.Text = "Manage Sales History";
-            gunaCusGraPanel2LayerRow2.Controls.Clear();
-        }
+       
 
         private void btnMenuStoreInfo_Click(object sender, EventArgs e)
         {
@@ -217,19 +201,15 @@ namespace RetailPOSSystem.UI.Forms
             gunaCusGraPanel2LayerRow2.Controls.Add(str1);
         }
 
-       
-
         private void btnMenuLogOut_Click(object sender, EventArgs e)
-        {
-            // Displaying a confirmation dialog box
+        { 
             DialogResult dialogResult = MessageBox.Show("Are you sure you want to log out?", "Confirm Logout", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
-            // Checking the dialog result
             if (dialogResult == DialogResult.Yes)
             {
-                Application.Exit(); // Exit the application if the user clicks 'Yes'
+                Application.Exit(); 
             }
-            // If the user clicks 'No', the application will not exit and the event handler ends
+            
         }
 
         private void btnMenuOverview_Click(object sender, EventArgs e)
@@ -274,9 +254,6 @@ namespace RetailPOSSystem.UI.Forms
             exp1.Dock = DockStyle.Fill;
             gunaCusGraPanel2LayerRow2.Controls.Add(exp1);
         }
-
-    
-
         private void getMenuImage_Click(object sender, EventArgs e)
         {
 
