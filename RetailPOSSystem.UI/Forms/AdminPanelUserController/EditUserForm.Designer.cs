@@ -39,8 +39,8 @@
             this.label3 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
-            this.label5 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
             this.guna2Panel1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -138,9 +138,9 @@
             this.cmbRole.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(68)))), ((int)(((byte)(88)))), ((int)(((byte)(112)))));
             this.cmbRole.ItemHeight = 30;
             this.cmbRole.Items.AddRange(new object[] {
-            "Admin",
-            "Manager",
-            "Cashier"});
+            "admin",
+            "manager",
+            "cashier"});
             this.cmbRole.Location = new System.Drawing.Point(167, 337);
             this.cmbRole.Name = "cmbRole";
             this.cmbRole.Size = new System.Drawing.Size(200, 36);
@@ -197,16 +197,6 @@
             this.guna2Panel1.Size = new System.Drawing.Size(421, 72);
             this.guna2Panel1.TabIndex = 10;
             // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(106, 124);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(60, 21);
-            this.label5.TabIndex = 11;
-            this.label5.Text = "UserID:";
-            // 
             // label6
             // 
             this.label6.AutoSize = true;
@@ -218,6 +208,16 @@
             this.label6.Size = new System.Drawing.Size(191, 25);
             this.label6.TabIndex = 0;
             this.label6.Text = "Edit User Information";
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label5.Location = new System.Drawing.Point(106, 124);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(60, 21);
+            this.label5.TabIndex = 11;
+            this.label5.Text = "UserID:";
             // 
             // EditUserForm
             // 
