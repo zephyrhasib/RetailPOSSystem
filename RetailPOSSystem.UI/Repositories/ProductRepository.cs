@@ -13,8 +13,8 @@ namespace RetailPOSSystem.UI.Repositories
     internal class ProductRepository
     {
         
-    private ProductModel ConvertDataRowToProductModel(DataRow row)
-        {
+         private ProductModel ConvertDataRowToProductModel(DataRow row)
+            {
             return new ProductModel
             {
                 ProductID = Convert.ToInt32(row["ProductID"]),
@@ -24,7 +24,7 @@ namespace RetailPOSSystem.UI.Repositories
                 Price = Convert.ToDecimal(row["Price"]),
                 StockQuantity = Convert.ToInt32(row["StockQuantity"])
             };
-        }
+         }
 
         
         private SqlParameter[] GetProductSqlParameters(ProductModel product)
@@ -149,6 +149,12 @@ namespace RetailPOSSystem.UI.Repositories
             }
 
             return products;
+        }
+
+        public int GetTotalProductCount()
+        {
+            string query = "SELECT COUNT(*) FROM Products";
+            return Convert.ToInt32(DatabaseHelper.ExecuteScalar(query));
         }
     }
 }
