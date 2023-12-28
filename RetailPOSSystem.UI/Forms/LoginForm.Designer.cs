@@ -32,6 +32,7 @@
             this.guna2CustomGradientPanel2 = new Guna.UI2.WinForms.Guna2CustomGradientPanel();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.guna2GradientPanel4 = new Guna.UI2.WinForms.Guna2GradientPanel();
+            this.chkRememberMe = new Guna.UI2.WinForms.Guna2CheckBox();
             this.btnLogin = new Guna.UI2.WinForms.Guna2GradientButton();
             this.lblStoreName = new System.Windows.Forms.Label();
             this.lblPassword = new System.Windows.Forms.Label();
@@ -48,7 +49,6 @@
             this.guna2DragControl2 = new Guna.UI2.WinForms.Guna2DragControl(this.components);
             this.guna2DragControl3 = new Guna.UI2.WinForms.Guna2DragControl(this.components);
             this.guna2DragControl4 = new Guna.UI2.WinForms.Guna2DragControl(this.components);
-            this.chkRememberMe = new Guna.UI2.WinForms.Guna2CheckBox();
             this.guna2CustomGradientPanel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.guna2GradientPanel4.SuspendLayout();
@@ -93,6 +93,24 @@
             this.guna2GradientPanel4.Name = "guna2GradientPanel4";
             this.guna2GradientPanel4.Size = new System.Drawing.Size(465, 613);
             this.guna2GradientPanel4.TabIndex = 13;
+            // 
+            // chkRememberMe
+            // 
+            this.chkRememberMe.AutoSize = true;
+            this.chkRememberMe.CheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.chkRememberMe.CheckedState.BorderRadius = 0;
+            this.chkRememberMe.CheckedState.BorderThickness = 0;
+            this.chkRememberMe.CheckedState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
+            this.chkRememberMe.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chkRememberMe.Location = new System.Drawing.Point(79, 369);
+            this.chkRememberMe.Name = "chkRememberMe";
+            this.chkRememberMe.Size = new System.Drawing.Size(131, 24);
+            this.chkRememberMe.TabIndex = 24;
+            this.chkRememberMe.Text = "Remember me";
+            this.chkRememberMe.UncheckedState.BorderColor = System.Drawing.Color.White;
+            this.chkRememberMe.UncheckedState.BorderRadius = 0;
+            this.chkRememberMe.UncheckedState.BorderThickness = 0;
+            this.chkRememberMe.UncheckedState.FillColor = System.Drawing.Color.White;
             // 
             // btnLogin
             // 
@@ -280,24 +298,6 @@
             this.guna2DragControl4.TargetControl = this.pictureBox1;
             this.guna2DragControl4.UseTransparentDrag = true;
             // 
-            // chkRememberMe
-            // 
-            this.chkRememberMe.AutoSize = true;
-            this.chkRememberMe.CheckedState.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.chkRememberMe.CheckedState.BorderRadius = 0;
-            this.chkRememberMe.CheckedState.BorderThickness = 0;
-            this.chkRememberMe.CheckedState.FillColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(148)))), ((int)(((byte)(255)))));
-            this.chkRememberMe.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chkRememberMe.Location = new System.Drawing.Point(79, 369);
-            this.chkRememberMe.Name = "chkRememberMe";
-            this.chkRememberMe.Size = new System.Drawing.Size(131, 24);
-            this.chkRememberMe.TabIndex = 24;
-            this.chkRememberMe.Text = "Remember me";
-            this.chkRememberMe.UncheckedState.BorderColor = System.Drawing.Color.White;
-            this.chkRememberMe.UncheckedState.BorderRadius = 0;
-            this.chkRememberMe.UncheckedState.BorderThickness = 0;
-            this.chkRememberMe.UncheckedState.FillColor = System.Drawing.Color.White;
-            // 
             // LoginForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -308,7 +308,6 @@
             this.Controls.Add(this.guna2GradientPanel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.MaximizeBox = false;
-            this.MaximumSize = new System.Drawing.Size(1459, 872);
             this.MinimizeBox = false;
             this.MinimumSize = new System.Drawing.Size(1459, 872);
             this.Name = "LoginForm";

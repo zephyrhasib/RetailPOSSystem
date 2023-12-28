@@ -79,8 +79,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Controllers\ReportController.cs" />
-    <Compile Include="Controllers\SaleController.cs" />
     <Compile Include="Controllers\UserController.cs" />
     <Compile Include="Forms\AdminDashboard.cs">
       <SubType>Form</SubType>
@@ -333,9 +331,6 @@
       <DependentUpon>RetailPOSDBDataSet9.xsd</DependentUpon>
     </Compile>
     <Compile Include="Services\AuthenticationService.cs" />
-    <Compile Include="Services\ReportService.cs" />
-    <Compile Include="Services\SaleService.cs" />
-    <Compile Include="Services\UserService.cs" />
     <EmbeddedResource Include="Forms\AdminDashboard.resx">
       <DependentUpon>AdminDashboard.cs</DependentUpon>
     </EmbeddedResource>
