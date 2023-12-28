@@ -17,18 +17,19 @@ namespace RetailPOSSystem.UI.Repositories
             return DatabaseHelper.ExecuteQuery(query);
         }
 
-        // Method to add a new category
-        public bool AddCategory(string categoryName)
+        
+        public bool AddCategory(string categoryName, string description)
         {
-            string query = "INSERT INTO Categories (CategoryName) VALUES (@CategoryName)";
+            string query = "INSERT INTO Categories (CategoryName, Description) VALUES (@CategoryName, @Description)";
             SqlParameter[] parameters = new SqlParameter[]
             {
-            new SqlParameter("@CategoryName", categoryName)
+        new SqlParameter("@CategoryName", categoryName),
+        new SqlParameter("@Description", description)
             };
             return DatabaseHelper.ExecuteNonQuery(query, parameters) > 0;
         }
 
-        // Method to update an existing category
+        
         public bool UpdateCategory(int categoryId, string categoryName, string description)
         {
             string query = "UPDATE Categories SET CategoryName = @CategoryName, Description = @Description WHERE CategoryID = @CategoryID";
@@ -41,7 +42,7 @@ namespace RetailPOSSystem.UI.Repositories
             return DatabaseHelper.ExecuteNonQuery(query, parameters) > 0;
         }
 
-        // Method to delete a category
+        
         public bool DeleteCategory(int categoryId)
         {
             string query = "DELETE FROM Categories WHERE CategoryID = @CategoryID";
@@ -52,7 +53,7 @@ namespace RetailPOSSystem.UI.Repositories
             return DatabaseHelper.ExecuteNonQuery(query, parameters) > 0;
         }
 
-        // Method to search categories by name
+        
         public DataTable SearchCategoriesByName(string categoryName)
         {
             string query = "SELECT CategoryID, CategoryName, Description FROM Categories WHERE CategoryName LIKE @CategoryName";

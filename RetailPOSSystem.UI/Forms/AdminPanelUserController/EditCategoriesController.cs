@@ -24,11 +24,17 @@ namespace RetailPOSSystem.UI.Forms.Controller
             txtCategoryName.Text = dgv1categoryName;
             txtDescription.Text = dgv1Description;
         }
+        
         public EditCategoriesController(int dgv1CategoryId)
         {
            InitializeComponent();
             _categoryId = dgv1CategoryId;
           
+        }
+        public EditCategoriesController()
+        {
+            InitializeComponent();
+            _categoryId = -1; 
         }
 
         private void EditCategoryFormController_Load(object sender, EventArgs e)
@@ -37,7 +43,7 @@ namespace RetailPOSSystem.UI.Forms.Controller
         }
         public event EventHandler SaveCompleted;
 
-        // Call this method when the save operation is successful
+        
         private void OnSaveCompleted()
         {
             SaveCompleted?.Invoke(this, EventArgs.Empty);
@@ -69,6 +75,11 @@ namespace RetailPOSSystem.UI.Forms.Controller
         }
 
         private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void guna2Panel1_Paint(object sender, PaintEventArgs e)
         {
 
         }

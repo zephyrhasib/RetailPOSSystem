@@ -12,7 +12,7 @@ namespace RetailPOSSystem.UI.Repositories
 {
     internal class SaleLineItemRepository
     {
-        // Convert DataRow to SaleLineItemModel
+        
         private SaleLineItemModel ConvertDataRowToSaleLineItemModel(DataRow row)
         {
             return new SaleLineItemModel
@@ -26,7 +26,7 @@ namespace RetailPOSSystem.UI.Repositories
             };
         }
 
-        // Create SQL parameters from SaleLineItemModel
+        
         private SqlParameter[] GetSaleLineItemSqlParameters(SaleLineItemModel item)
         {
             return new SqlParameter[]
@@ -39,12 +39,12 @@ namespace RetailPOSSystem.UI.Repositories
             };
         }
 
-        // Add (Create) a Sale Line Item
+        
         public void AddSaleLineItem(SaleLineItemModel item)
         {
             string query = "INSERT INTO SaleLineItems (SaleID, ProductID, QuantitySold, PricePerUnit, TotalPrice) VALUES (@SaleID, @ProductID, @QuantitySold, @PricePerUnit, @TotalPrice)";
 
-            // Initialize SQL parameters based on the properties of 'item'
+            
             SqlParameter[] parameters = {
             new SqlParameter("@SaleID", item.SaleID),
             new SqlParameter("@ProductID", item.ProductID),
@@ -62,7 +62,7 @@ namespace RetailPOSSystem.UI.Repositories
             return DatabaseHelper.ExecuteNonQuery(query, parameters);
         }
 
-        // Get (Read) a Sale Line Item by ID
+       
         public SaleLineItemModel GetSaleLineItem(int id)
         {
             string query = "SELECT * FROM SaleLineItems WHERE SaleLineItemsID = @SaleLineItemsID";
@@ -79,7 +79,7 @@ namespace RetailPOSSystem.UI.Repositories
             return null;
         }
 
-        // Update a Sale Line Item
+        
         public int UpdateSaleLineItem(SaleLineItemModel item)
         {
             string query = "UPDATE SaleLineItems SET SaleID = @SaleID, ProductID = @ProductID, QuantitySold = @QuantitySold, PricePerUnit = @PricePerUnit, TotalPrice = @TotalPrice WHERE SaleLineItemsID = @SaleLineItemsID";
@@ -87,7 +87,7 @@ namespace RetailPOSSystem.UI.Repositories
             return DatabaseHelper.ExecuteNonQuery(query, parameters);
         }
 
-        // Delete a Sale Line Item
+        
         public int DeleteSaleLineItem(int id)
         {
             string query = "DELETE FROM SaleLineItems WHERE SaleLineItemsID = @SaleLineItemsID";
@@ -98,7 +98,7 @@ namespace RetailPOSSystem.UI.Repositories
             return DatabaseHelper.ExecuteNonQuery(query, parameters);
         }
 
-        // Get All Sale Line Items for Admin/Manager View
+       
         public List<SaleLineItemModel> GetAllSaleLineItems()
         {
             string query = "SELECT * FROM SaleLineItems";

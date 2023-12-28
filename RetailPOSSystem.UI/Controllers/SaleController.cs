@@ -22,9 +22,9 @@ namespace RetailPOSSystem.UI.Controllers
                 saleService.AddSaleLineItem(item);
             }
 
-            // Additional logic can be added here, such as finalizing the sale, etc.
+           
         }
 
-        // Additional methods to interact with sales can be added here
+        
     }
 }

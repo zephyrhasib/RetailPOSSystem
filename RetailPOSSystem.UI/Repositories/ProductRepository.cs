@@ -12,14 +12,13 @@ namespace RetailPOSSystem.UI.Repositories
 {
     internal class ProductRepository
     {
-        // Convert DataRow to ProductModel
+        
     private ProductModel ConvertDataRowToProductModel(DataRow row)
         {
             return new ProductModel
             {
                 ProductID = Convert.ToInt32(row["ProductID"]),
-                CategoryID = Convert.ToInt32(row["CategoryID"]),
-                BrandID = Convert.ToInt32(row["BrandID"]),
+                
                 ProductName = row["ProductName"].ToString(),
                 ProductDescription = row["ProductDescription"].ToString(),
                 Price = Convert.ToDecimal(row["Price"]),
@@ -27,13 +26,12 @@ namespace RetailPOSSystem.UI.Repositories
             };
         }
 
-        // Create SQL parameters from ProductModel
+        
         private SqlParameter[] GetProductSqlParameters(ProductModel product)
         {
             return new SqlParameter[]
             {
-            new SqlParameter("@CategoryID", product.CategoryID),
-            new SqlParameter("@BrandID", product.BrandID),
+           
             new SqlParameter("@ProductName", product.ProductName ?? (object)DBNull.Value),
             new SqlParameter("@ProductDescription", product.ProductDescription ?? (object)DBNull.Value),
             new SqlParameter("@Price", product.Price),
@@ -42,12 +40,7 @@ namespace RetailPOSSystem.UI.Repositories
         }
 
         // Add (Create) a Product
-        public int AddProduct(ProductModel product)
-        {
-            string query = "INSERT INTO Products (CategoryID, BrandID, ProductName, ProductDescription, Price, StockQuantity) VALUES (@CategoryID, @BrandID, @ProductName, @ProductDescription, @Price, @StockQuantity)";
-            SqlParameter[] parameters = GetProductSqlParameters(product);
-            return DatabaseHelper.ExecuteNonQuery(query, parameters);
-        }
+        
 
         // Get (Read) a Product by ID
         public ProductModel GetProduct(int id)
@@ -67,25 +60,30 @@ namespace RetailPOSSystem.UI.Repositories
         }
 
         // Update a Product
-        public int UpdateProduct(ProductModel product)
+        public bool UpdateProduct(ProductModel product)
         {
-            string query = "UPDATE Products SET CategoryID = @CategoryID, BrandID = @BrandID, ProductName = @ProductName, ProductDescription = @ProductDescription, Price = @Price, StockQuantity = @StockQuantity WHERE ProductID = @ProductID";
+            string query = "UPDATE Products SET  ProductName = @ProductName, ProductDescription = @ProductDescription, Price = @Price, StockQuantity = @StockQuantity WHERE ProductID = @ProductID";
             SqlParameter[] parameters = GetProductSqlParameters(product).Concat(new SqlParameter[] { new SqlParameter("@ProductID", product.ProductID) }).ToArray();
-            return DatabaseHelper.ExecuteNonQuery(query, parameters);
+            int rowsAffected = DatabaseHelper.ExecuteNonQuery(query, parameters);
+            return rowsAffected > 0; 
         }
 
+
         // Delete a Product
-        public int DeleteProduct(int id)
+        public bool DeleteProduct(int productId)
         {
             string query = "DELETE FROM Products WHERE ProductID = @ProductID";
             SqlParameter[] parameters = new SqlParameter[]
             {
-            new SqlParameter("@ProductID", id)
+        new SqlParameter("@ProductID", productId)
             };
-            return DatabaseHelper.ExecuteNonQuery(query, parameters);
+            int rowsAffected = DatabaseHelper.ExecuteNonQuery(query, parameters);
+            return rowsAffected > 0; 
         }
 
-        // Search (Get All) Products by ProductName
+
+
+        
         public List<ProductModel> SearchProductsByProductName(string productName)
         {
             string query = "SELECT * FROM Products WHERE ProductName LIKE @ProductName";
@@ -99,6 +97,55 @@ namespace RetailPOSSystem.UI.Repositories
             foreach (DataRow row in table.Rows)
             {
                 products.Add(ConvertDataRowToProductModel(row));
+            }
+
+            return products;
+        }
+
+        public DataTable GetBasicProductInfo()
+        {
+            string query = "SELECT ProductID, ProductName, ProductDescription, Price, StockQuantity FROM Products";
+            return DatabaseHelper.ExecuteQuery(query);
+        }
+
+        public DataTable SearchProductsByName(string productName)
+        {
+            string query = "SELECT ProductID, ProductName, ProductDescription, Price, StockQuantity FROM Products WHERE ProductName LIKE @ProductName";
+            SqlParameter[] parameters = new SqlParameter[]
+            {
+        new SqlParameter("@ProductName", $"%{productName}%")
+            };
+            return DatabaseHelper.ExecuteQuery(query, parameters);
+        }
+
+        public bool AddProduct(ProductModel product)
+        {
+            string query = "INSERT INTO Products (ProductName, ProductDescription, Price, StockQuantity) VALUES (@ProductName, @ProductDescription, @Price, @StockQuantity)";
+            SqlParameter[] parameters = GetProductSqlParameters(product);
+            int rowsAffected = DatabaseHelper.ExecuteNonQuery(query, parameters);
+            return rowsAffected > 0; 
+        }
+
+        public List<ProductViewModel> GetAllProducts()
+        {
+            List<ProductViewModel> products = new List<ProductViewModel>();
+            string query = "SELECT * FROM ProductDetailsView"; 
+
+            DataTable result = DatabaseHelper.ExecuteQuery(query);
+
+            foreach (DataRow row in result.Rows)
+            {
+                var product = new ProductViewModel
+                {
+                    ProductID = Convert.ToInt32(row["ProductID"]),
+                    ProductName = row["ProductName"].ToString(),
+                    Price = Convert.ToDecimal(row["Price"]),
+                    StockQuantity = Convert.ToInt32(row["StockQuantity"]),
+                    BrandName = row["BrandName"].ToString(),
+                    CategoryName = row["CategoryName"].ToString(),
+                    BarCode = row["BarCode"].ToString()
+                };
+                products.Add(product);
             }
 
             return products;

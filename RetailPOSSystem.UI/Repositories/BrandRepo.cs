@@ -12,7 +12,7 @@ namespace RetailPOSSystem.UI.Repositories
 {
     internal class BrandRepo
     {
-        // Add a new Brand
+        
         public void AddBrand(BrandModel brand)
         {
             string query = "INSERT INTO Brands (BrandName, BrandDescription, BrandStatus) VALUES (@BrandName, @BrandDescription, @BrandStatus)";
@@ -25,7 +25,7 @@ namespace RetailPOSSystem.UI.Repositories
             DatabaseHelper.ExecuteNonQuery(query, parameters);
         }
 
-        // Update a Brand
+        
         public void UpdateBrand(BrandModel brand)
         {
             string query = "UPDATE Brands SET BrandName = @BrandName, BrandDescription = @BrandDescription, BrandStatus = @BrandStatus WHERE BrandID = @BrandID";
@@ -39,7 +39,7 @@ namespace RetailPOSSystem.UI.Repositories
             DatabaseHelper.ExecuteNonQuery(query, parameters);
         }
 
-        // Delete a Brand
+        
         public void DeleteBrand(int id)
         {
             string query = "DELETE FROM Brands WHERE BrandID = @BrandID";
@@ -50,7 +50,7 @@ namespace RetailPOSSystem.UI.Repositories
             DatabaseHelper.ExecuteNonQuery(query, parameters);
         }
 
-        // Search Brands by BrandName
+        
         public List<BrandModel> SearchBrandsByBrandName(string brandName)
         {
             string query = "SELECT * FROM Brands WHERE BrandName LIKE @BrandName";

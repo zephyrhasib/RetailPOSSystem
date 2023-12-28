@@ -44,7 +44,7 @@ namespace RetailPOSSystem.UI.Forms
             var storeInfo = storeInfoRepository.GetStoreName();
             if (storeInfo != null)
             {
-                lblStoreName.Text = storeInfo.StoreName; // Assuming you have a Label named lblStoreName
+                lblStoreName.Text = storeInfo.StoreName; 
             }
         }
 
@@ -78,11 +78,11 @@ namespace RetailPOSSystem.UI.Forms
             if (user != null)
             {
 
-                // Login successful, save settings if Remember Me is checked
+               
                 Properties.Settings.Default.RememberMe = chkRememberMe.Checked;
                 Properties.Settings.Default.Username = chkRememberMe.Checked ? username : "";
                 Properties.Settings.Default.Save();
-                // Login successful, redirect based on role
+               
                 switch (user.Role.ToLower())
                 {
                     case "admin":
@@ -99,6 +99,8 @@ namespace RetailPOSSystem.UI.Forms
                         break;
                     case "cashier":
                         CashierDashboard cashierDashboard = new CashierDashboard();
+                        cashierDashboard.UserName = user.Name;
+                        cashierDashboard.UserRole = user.Role;
                         cashierDashboard.Show();
                         this.Hide();
                         break;
@@ -109,7 +111,7 @@ namespace RetailPOSSystem.UI.Forms
             }
             else
             {
-                // Login failed
+               
                 MessageBox.Show("Invalid username or password.");
             }
         }

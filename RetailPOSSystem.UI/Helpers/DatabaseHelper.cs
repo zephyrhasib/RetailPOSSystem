@@ -11,10 +11,10 @@ namespace RetailPOSSystem.UI.Helpers
 {
     internal static class DatabaseHelper
     {
-        // Retrieves the connection string from the configuration file
+        
         private static readonly string connectionString = ConfigurationManager.ConnectionStrings["RetailPOSDB"].ConnectionString;
 
-        // Get a database connection
+        
         public static SqlConnection GetConnection()
         {
             var connection = new SqlConnection(connectionString);
@@ -22,7 +22,7 @@ namespace RetailPOSSystem.UI.Helpers
             return connection;
         }
 
-        // Execute a SQL command (INSERT, UPDATE, DELETE)
+        
         public static int ExecuteNonQuery(string query, SqlParameter[] parameters = null)
         {
             using (var connection = GetConnection())
@@ -38,7 +38,7 @@ namespace RetailPOSSystem.UI.Helpers
             }
         }
 
-        // Execute a SQL query and return the result as a DataTable
+        
         public static DataTable ExecuteQuery(string query, SqlParameter[] parameters = null)
         {
             using (var connection = GetConnection())
@@ -59,7 +59,7 @@ namespace RetailPOSSystem.UI.Helpers
             }
         }
 
-        // Execute a SQL query and return a single value
+        
         public static object ExecuteScalar(string query, SqlParameter[] parameters = null)
         {
             using (var connection = GetConnection())

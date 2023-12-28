@@ -361,3 +361,8 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+/RetailPOSSystem.UI/App.config
+/RetailPOSSystem.UI/App.config
+/RetailPOSSystem.UI/App.config
+/RetailPOSSystem.UI/RetailPOSDB.mdf
+/RetailPOSSystem.UI/RetailPOSDB_log.ldf

@@ -23,16 +23,19 @@ namespace RetailPOSSystem.UI.Services
         public UserModel Authenticate(string username, string password)
         {
             UserModel user = null;
-            // Assuming the first name is stored in a column named 'FirstName' in the 'Employees' table
-            string query = @"SELECT u.Username, u.Role, e.FirstName
-                         FROM Users u
-                         JOIN Employees e ON u.UserID = e.UserID
-                         WHERE u.Username = @Username AND u.Password = @Password"; // Use hashed passwords
+            
+            string query = @"
+                               SELECT u.Username, u.Role, e.FirstName
+                               FROM Users u
+                               JOIN UserEmployeeMap m ON u.UserID = m.UserID
+                               JOIN Employees e ON m.EmployeeID = e.EmployeeID
+                               WHERE u.Username = @Username AND u.Password = @Password";
+            
 
             var parameters = new SqlParameter[]
             {
             new SqlParameter("@Username", username),
-            new SqlParameter("@Password", password) // Ensure secure handling of passwords
+            new SqlParameter("@Password", password) 
             };
 
             DataTable result = DatabaseHelper.ExecuteQuery(query, parameters);
@@ -42,17 +45,16 @@ namespace RetailPOSSystem.UI.Services
                 DataRow row = result.Rows[0];
                 user = new UserModel
                 {
-                    // Assuming these properties exist in your UserModel
+                    
                     Username = row["Username"].ToString(),
                     Role = row["Role"].ToString(),
-                    Name = row["FirstName"].ToString() // Fetching the first name
+                    Name = row["FirstName"].ToString()
                 };
             }
 
             return user;
         }
 
-        // You can add additional methods related to authentication here,
-        // such as token generation, password hashing, etc.
+        
     }
 }
