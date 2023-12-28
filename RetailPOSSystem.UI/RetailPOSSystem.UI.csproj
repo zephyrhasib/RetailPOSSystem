@@ -79,10 +79,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Controllers\AuthenticationController.cs" />
-    <Compile Include="Controllers\EmployeeController.cs" />
-    <Compile Include="Controllers\InventoryController.cs" />
-    <Compile Include="Controllers\ProductController.cs" />
     <Compile Include="Controllers\ReportController.cs" />
     <Compile Include="Controllers\SaleController.cs" />
     <Compile Include="Controllers\UserController.cs" />
@@ -337,9 +333,6 @@
       <DependentUpon>RetailPOSDBDataSet9.xsd</DependentUpon>
     </Compile>
     <Compile Include="Services\AuthenticationService.cs" />
-    <Compile Include="Services\EmployeeService.cs" />
-    <Compile Include="Services\InventoryService.cs" />
-    <Compile Include="Services\ProductService.cs" />
     <Compile Include="Services\ReportService.cs" />
     <Compile Include="Services\SaleService.cs" />
     <Compile Include="Services\UserService.cs" />

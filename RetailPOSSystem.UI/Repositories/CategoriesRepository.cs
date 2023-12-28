@@ -64,5 +64,11 @@ namespace RetailPOSSystem.UI.Repositories
             };
             return DatabaseHelper.ExecuteQuery(query, parameters);
         }
+
+        public int GetTotalCategoryCount()
+        {
+            string query = "SELECT COUNT(*) FROM Categories";
+            return (int)DatabaseHelper.ExecuteScalar(query);
+        }
     }
 }

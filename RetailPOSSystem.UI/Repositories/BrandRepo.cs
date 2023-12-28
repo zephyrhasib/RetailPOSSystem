@@ -74,5 +74,11 @@ namespace RetailPOSSystem.UI.Repositories
 
             return brands;
         }
+
+        public int GetTotalBrandCount()
+        {
+            string query = "SELECT COUNT(*) FROM Brands";
+            return (int)DatabaseHelper.ExecuteScalar(query);
+        }
     }
 }
