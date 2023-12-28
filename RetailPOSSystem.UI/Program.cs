@@ -1,4 +1,5 @@
-﻿using RetailPOSSystem.UI.Forms;
+﻿
+using RetailPOSSystem.UI.Forms;
 using System;
 using System.Collections.Generic;
 using System.Linq;
