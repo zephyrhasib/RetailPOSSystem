@@ -220,6 +220,12 @@
     <Compile Include="Forms\AdminPanelUserController\OverviewController.Designer.cs">
       <DependentUpon>OverviewController.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\CashierPanelUserController\CustomerManagementForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CashierPanelUserController\CustomerManagementForm.Designer.cs">
+      <DependentUpon>CustomerManagementForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\CashierPanelUserController\SampleUserController.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -244,6 +250,7 @@
     <Compile Include="Forms\ManagerPanelUserController\SampleUserController.Designer.cs">
       <DependentUpon>SampleUserController.cs</DependentUpon>
     </Compile>
+    <Compile Include="Helpers\DataAccess.cs" />
     <Compile Include="Helpers\DatabaseHelper.cs" />
     <Compile Include="Helpers\ValidationHelper.cs" />
     <Compile Include="Models\BarCodeModel.cs" />
@@ -404,6 +411,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\AdminPanelUserController\OverviewController.resx">
       <DependentUpon>OverviewController.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\CashierPanelUserController\CustomerManagementForm.resx">
+      <DependentUpon>CustomerManagementForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\LoginForm.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>
@@ -569,6 +579,7 @@
     <Content Include="Resources\Categories.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <None Include="Resources\Close_square.png" />
     <Content Include="Resources\dashboard.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -595,6 +606,7 @@
     <None Include="Resources\Shop%402x.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Include="Resources\Search.png" />
     <Content Include="Resources\Stewi.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

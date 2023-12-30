@@ -1,4 +1,6 @@
-﻿using RetailPOSSystem.UI.Repositories;
+﻿using RetailPOSSystem.UI.Forms.CashierPanelUserController;
+using RetailPOSSystem.UI.Helpers;
+using RetailPOSSystem.UI.Repositories;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -15,11 +17,11 @@ namespace RetailPOSSystem.UI.Forms
     {
         public string UserName { get; set; }
         public string UserRole { get; set; }
-        private ProductRepository _productRepository;
+        
         public CashierDashboard()
         {
             InitializeComponent();
-            _productRepository = new ProductRepository();
+            
         }
 
         private void CashierDashboard_Load(object sender, EventArgs e)
@@ -29,26 +31,76 @@ namespace RetailPOSSystem.UI.Forms
             
             lblUsername.Text = UserName;
             lblRole.Text = UserRole;
-            LoadProducts();
+
+            LoadProductDetails();
+            dgvProductSelection.ClearSelection();
+
         }
 
-        private void LoadProducts()
+
+        public void LoadProductDetails()
         {
-            var products = _productRepository.GetAllProducts();
-            dgvProductView.DataSource = products; 
+            string error;
+            string query = "SELECT * FROM ProductDetailsView"; 
+            DataTable productDetails = DataAccess.GetData(query, out error);
+
+            if (productDetails != null)
+            {
+                dgvProductSelection.DataSource = productDetails; 
+                dgvProductSelection.Refresh();
+            }
+            else
+            {
+                
+                Console.WriteLine("Error fetching product details: " + error);
+            }
         }
+
+
+
 
         private void CashierDashboard_FormClosed(object sender, FormClosedEventArgs e)
         {
             Application.Exit();
         }
 
-        private void dgvProductView_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        
+
+        private void label3_Click(object sender, EventArgs e)
         {
 
         }
 
-        private void label3_Click(object sender, EventArgs e)
+        private void guna2Panel5_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        
+
+        private void btnOpenCustomerForm_Click(object sender, EventArgs e)
+        {
+            CustomerManagementForm customerManagementForm = new CustomerManagementForm();
+            customerManagementForm.ShowDialog();
+
+        }
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show("Are you sure you want to logout?", "Logout", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (result == DialogResult.Yes)
+            {
+                Application.Exit();
+            }
+            
+        }
+
+        private void label5_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void guna2ImageButton1_Click(object sender, EventArgs e)
         {
 
         }
